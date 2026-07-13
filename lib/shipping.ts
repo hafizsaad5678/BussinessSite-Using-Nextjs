@@ -1,15 +1,16 @@
 /**
- * Shipping cost calculation — identical business logic to geyser/src/lib/shipping.ts
+ * Shipping cost calculation — copied verbatim from geyser/src/lib/shipping.ts
+ * and adapted for Next.js (no external imports).
  */
 
-export const COMPANY_CITY = "gujranwala";
+export const COMPANY_CITY     = "gujranwala";
 export const COMPANY_PROVINCE = "punjab";
-export const COMPANY_COUNTRY = "pakistan";
+export const COMPANY_COUNTRY  = "pakistan";
 
 export type ShippingZones = {
-  city?: number | null;
-  province?: number | null;
-  country?: number | null;
+  city?:          number | null;
+  province?:      number | null;
+  country?:       number | null;
   international?: number | null;
 };
 
@@ -29,34 +30,31 @@ function norm(s: string): string {
 }
 
 export function resolveZone(
-  city: string,
+  city:     string,
   province: string,
-  country: string,
+  country:  string,
 ): "city" | "province" | "country" | "international" {
-  const c = norm(city);
+  const c  = norm(city);
   const pr = norm(province);
   const co = norm(country);
 
-  if (c === COMPANY_CITY) return "city";
+  if (c  === COMPANY_CITY)     return "city";
   if (pr === COMPANY_PROVINCE) return "province";
   if (co === COMPANY_COUNTRY || co === "pk" || co === "") return "country";
   return "international";
 }
 
-function productFee(
-  zones: ShippingZones,
-  zone: "city" | "province" | "country" | "international",
-): number | null {
+function productFee(zones: ShippingZones, zone: "city" | "province" | "country" | "international"): number | null {
   const fee = zones[zone];
   return fee != null ? Number(fee) : null;
 }
 
 export function calcShipping(
   subtotal: number,
-  items: CartItem[] = [],
-  city = "",
-  province = "",
-  country = "Pakistan",
+  items:    CartItem[] = [],
+  city      = "",
+  province  = "",
+  country   = "Pakistan",
 ): number {
   if (subtotal === 0) return 0;
 
@@ -65,7 +63,7 @@ export function calcShipping(
   const fees: number[] = [];
   for (const item of items) {
     const p = item.product ?? item.products;
-    const zones = (p?.shippingZones ?? p?.shipping_zones) as ShippingZones | null | undefined;
+    const zones = p?.shippingZones ?? p?.shipping_zones;
     if (!zones) continue;
     const fee = productFee(zones, zone);
     if (fee !== null) fees.push(fee);
@@ -80,13 +78,11 @@ export function calcShipping(
   return 1_200;
 }
 
-export function shippingZoneLabel(
-  zone: "city" | "province" | "country" | "international",
-): string {
+export function shippingZoneLabel(zone: "city" | "province" | "country" | "international"): string {
   return {
-    city: "Same city (Gujranwala)",
-    province: "Within Punjab",
-    country: "Nationwide",
+    city:          "Same city (Gujranwala)",
+    province:      "Within Punjab",
+    country:       "Nationwide",
     international: "International",
   }[zone];
 }

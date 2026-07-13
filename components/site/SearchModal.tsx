@@ -3,61 +3,55 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Search, X, ArrowRight, Loader2 } from "lucide-react";
-// import { supabase } from "@/integrations/supabase/client";
 import { formatPKR } from "@/lib/format";
-
-type Hit = {
- id: string;
- slug: string;
- name: string;
- brand: string | null;
- price_pkr: number;
- discount_price_pkr: number | null;
- cover_image_url: string | null;
-};
+import { searchProducts, type SearchHit } from "@/lib/data/search";
 
 export function SearchModal({ open, onClose }: { open: boolean; onClose: () => void }) {
- const [q, setQ] = useState("");
- const [results, setResults] = useState<Hit[]>([]);
- const [loading, setLoading] = useState(false);
- const inputRef = useRef<HTMLInputElement>(null);
- const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [q, setQ] = useState("");
+  const [results, setResults] = useState<SearchHit[]>([]);
+  const [loading, setLoading] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
- useEffect(() => {
- if (open) {
- setTimeout(() => inputRef.current?.focus(), 60);
- setQ("");
- setResults([]);
- }
- }, [open]);
+  useEffect(() => {
+    if (open) {
+      setTimeout(() => inputRef.current?.focus(), 60);
+      setQ("");
+      setResults([]);
+    }
+  }, [open]);
 
- // Close on Escape
- useEffect(() => {
- function handler(e: KeyboardEvent) {
- if (e.key === "Escape") onClose();
- }
- if (open) document.addEventListener("keydown", handler);
- return () => document.removeEventListener("keydown", handler);
- }, [open, onClose]);
+  // Close on Escape
+  useEffect(() => {
+    function handler(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    if (open) document.addEventListener("keydown", handler);
+    return () => document.removeEventListener("keydown", handler);
+  }, [open, onClose]);
 
- // Debounced search
- useEffect(() => {
- if (timerRef.current) clearTimeout(timerRef.current);
- if (!q.trim()) {
- setResults([]);
- return;
- }
- timerRef.current = setTimeout(async () => {
- setLoading(true);
- // Mocking search for Phase 1
- const data: Hit[] = [];
- setResults(data);
- setLoading(false);
- }, 280);
- return () => {
- if (timerRef.current) clearTimeout(timerRef.current);
- };
- }, [q]);
+  // Debounced search — calls Server Action
+  useEffect(() => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    if (!q.trim()) {
+      setResults([]);
+      return;
+    }
+    timerRef.current = setTimeout(async () => {
+      setLoading(true);
+      try {
+        const data = await searchProducts(q);
+        setResults(data);
+      } catch {
+        setResults([]);
+      } finally {
+        setLoading(false);
+      }
+    }, 280);
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [q]);
 
  if (!open) return null;
 

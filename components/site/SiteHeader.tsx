@@ -53,11 +53,9 @@ export function SiteHeader() {
                             key={n.to}
                             href={n.to}
                             className="text-sm font-medium text-muted-foreground transition-colors hover:text-copper"
- }
- }
- >
-                    {n.label}
-                </Link>
+                        >
+                            {n.label}
+                        </Link>
  ))}
             </nav>
 

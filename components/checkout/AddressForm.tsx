@@ -1,6 +1,8 @@
+"use client";
+
 /**
  * AddressForm — new shipping address form used inside checkout.
- * Extracted from checkout.tsx.
+ * Adapted from geyser/src/components/checkout/AddressForm.tsx
  */
 
 export type AddressFields = {
@@ -15,9 +17,9 @@ export type AddressFields = {
 };
 
 const inputCls =
-  "w-full rounded-md border border-input bg-background px-3 py-2 text-sm";
+  "w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring";
 const inputErrCls =
-  "w-full rounded-md border border-destructive bg-background px-3 py-2 text-sm";
+  "w-full rounded-md border border-destructive bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-destructive";
 const errMsg = "text-xs text-destructive mt-1";
 
 type Props = {
@@ -42,7 +44,6 @@ export function AddressForm({ value, onChange }: Props) {
     onChange({ ...value, [key]: val });
   }
 
-  // Strip non-digits, enforce max length — no disabling
   function handlePhone(raw: string) {
     const digits = raw.replace(/\D/g, "").slice(0, 11);
     set("phone", digits);
@@ -65,7 +66,6 @@ export function AddressForm({ value, onChange }: Props) {
         className={inputCls}
       />
 
-      {/* Phone */}
       <div>
         <input
           placeholder="Phone * (9–11 digits)"
@@ -102,7 +102,6 @@ export function AddressForm({ value, onChange }: Props) {
         className={inputCls}
       />
 
-      {/* Postal code */}
       <div>
         <input
           placeholder="Postal code (4–6 digits)"

@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { users, userRoles, profiles } from "@/lib/schema";
 import { eq } from "drizzle-orm";
 import { hashPassword, verifyPassword } from "./password";
-import { getSession, type SessionUser } from "./session";
+import { getSession, getUser, type SessionUser } from "./session";
 import { redirect } from "next/navigation";
 
 // ─── Sign Up ──────────────────────────────────────────────────────────────────
