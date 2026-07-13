@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * OrderStatusNotifier
  * Subscribes to real-time order status changes for the signed-in user

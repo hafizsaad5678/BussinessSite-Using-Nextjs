@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { ShoppingCart, Heart, User, Menu, X, Search } from "lucide-react";
 import { useState } from "react";
 import { useSiteSettings } from "@/lib/settings";
@@ -36,7 +38,7 @@ export function SiteHeader() {
  <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
  <div className="container-page flex h-16 items-center gap-6">
  {/* Logo */}
- <Link to="/" className="flex items-center gap-2 group">
+ <Link href="/" className="flex items-center gap-2 group">
  <span className="thermal-gradient grid h-9 w-9 place-items-center rounded-md font-display text-lg font-semibold">
  A
  </span>
@@ -48,10 +50,10 @@ export function SiteHeader() {
  {nav.map((n) => (
  <Link
  key={n.to}
- to={n.to}
+ href={n.to}
  className="text-sm font-medium text-muted-foreground transition-colors hover:text-copper"
- activeProps={{ className: "text-copper font-semibold" }}
- activeOptions={{ exact: n.to === "/" }}
+ }
+ }
  >
  {n.label}
  </Link>
@@ -84,7 +86,7 @@ export function SiteHeader() {
 
  {/* Wishlist (desktop only) */}
  <Link
- to="/account/wishlist"
+ href="/account/wishlist"
  className="hidden md:grid h-9 w-9 place-items-center rounded-md text-muted-foreground hover:bg-copper hover:text-copper-foreground transition-colors"
  aria-label="Wishlist"
  >
@@ -93,7 +95,7 @@ export function SiteHeader() {
 
  {/* Cart */}
  <Link
- to="/cart"
+ href="/cart"
  className="grid h-9 w-9 place-items-center rounded-md text-muted-foreground hover:bg-copper hover:text-copper-foreground transition-colors"
  aria-label="Cart"
  >
@@ -102,7 +104,7 @@ export function SiteHeader() {
 
  {/* Account button (desktop only) */}
  <Link
- to={signedIn ? "/account" : "/auth"}
+ href={signedIn ? "/account" : "/auth"}
  className="hidden md:inline-flex h-9 items-center gap-2 rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground px-3.5 text-sm font-medium transition-colors"
  >
  <User className="h-4 w-4" />
@@ -127,7 +129,7 @@ export function SiteHeader() {
  {nav.map((n) => (
  <Link
  key={n.to}
- to={n.to}
+ href={n.to}
  onClick={() => setMenuOpen(false)}
  className="px-2 py-2.5 text-sm font-medium text-foreground hover:bg-secondary rounded-md"
  >
@@ -135,7 +137,7 @@ export function SiteHeader() {
  </Link>
  ))}
  <Link
- to={signedIn ? "/account" : "/auth"}
+ href={signedIn ? "/account" : "/auth"}
  onClick={() => setMenuOpen(false)}
  className="px-2 py-2.5 text-sm font-medium text-copper"
  >

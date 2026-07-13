@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { X, ZoomIn, ChevronLeft, ChevronRight } from "lucide-react";
 

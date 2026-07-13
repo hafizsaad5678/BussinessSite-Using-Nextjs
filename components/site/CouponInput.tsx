@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * CouponInput — shared coupon code field used in cart and checkout.
  */

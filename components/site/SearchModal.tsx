@@ -1,5 +1,7 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { Search, X, ArrowRight, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatPKR } from "@/lib/format";
@@ -110,7 +112,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
  return (
  <li key={p.id}>
  <Link
- to="/product/$slug"
+ href="/product/$slug"
  params={{ slug: p.slug }}
  onClick={onClose}
  className="flex items-center gap-3 px-4 py-3 hover:bg-secondary/60 transition-colors"
@@ -160,7 +162,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
  </span>
  {q.trim() && (
  <Link
- to="/shop"
+ href="/shop"
  search={{ q }}
  onClick={onClose}
  className="inline-flex items-center gap-1 text-copper hover:underline"

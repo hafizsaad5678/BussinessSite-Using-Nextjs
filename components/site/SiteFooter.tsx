@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { Mail, Phone, MapPin, Facebook, Instagram, Twitter, Youtube } from "lucide-react";
 import { useSiteSettings } from "@/lib/settings";
 import { useState } from "react";
@@ -59,27 +61,27 @@ export function SiteFooter() {
  <h4 className="font-display text-base mb-4">Shop</h4>
  <ul className="space-y-2.5 text-sm text-sidebar-foreground/70">
  <li>
- <Link to="/shop" className="hover:text-copper">
+ <Link href="/shop" className="hover:text-copper">
  All Products
  </Link>
  </li>
  <li>
- <Link to="/categories" className="hover:text-copper">
+ <Link href="/categories" className="hover:text-copper">
  Categories
  </Link>
  </li>
  <li>
- <Link to="/warranty" className="hover:text-copper">
+ <Link href="/warranty" className="hover:text-copper">
  Warranty
  </Link>
  </li>
  <li>
- <Link to="/shipping" className="hover:text-copper">
+ <Link href="/shipping" className="hover:text-copper">
  Shipping
  </Link>
  </li>
  <li>
- <Link to="/returns" className="hover:text-copper">
+ <Link href="/returns" className="hover:text-copper">
  Returns
  </Link>
  </li>
@@ -90,27 +92,27 @@ export function SiteFooter() {
  <h4 className="font-display text-base mb-4">Company</h4>
  <ul className="space-y-2.5 text-sm text-sidebar-foreground/70">
  <li>
- <Link to="/about" className="hover:text-copper">
+ <Link href="/about" className="hover:text-copper">
  About Us
  </Link>
  </li>
  <li>
- <Link to="/contact" className="hover:text-copper">
+ <Link href="/contact" className="hover:text-copper">
  Contact
  </Link>
  </li>
  <li>
- <Link to="/faq" className="hover:text-copper">
+ <Link href="/faq" className="hover:text-copper">
  FAQ
  </Link>
  </li>
  <li>
- <Link to="/privacy" className="hover:text-copper">
+ <Link href="/privacy" className="hover:text-copper">
  Privacy
  </Link>
  </li>
  <li>
- <Link to="/terms" className="hover:text-copper">
+ <Link href="/terms" className="hover:text-copper">
  Terms
  </Link>
  </li>

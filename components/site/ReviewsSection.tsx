@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * ReviewsSection — shows approved customer reviews for a product
  * and includes an inline write-review form.

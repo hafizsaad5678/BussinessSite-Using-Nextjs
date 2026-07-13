@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { formatPKR } from "@/lib/format";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -63,7 +65,7 @@ export function ProductCard({ p, fallbackImg }: { p: ProductCardData; fallbackIm
  return (
  <div className="group surface-card flex flex-col h-full overflow-hidden transition-all hover:shadow-[var(--shadow-elevated)] hover:-translate-y-0.5">
  <Link
- to="/product/$slug"
+ href="/product/$slug"
  params={{ slug: p.slug }}
  className="flex-1 flex flex-col focus:outline-none"
  >
