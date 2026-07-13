@@ -1,4 +1,5 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "../src";
 @import "tw-animate-css";
 @import "@fontsource/inter/400.css";
 @import "@fontsource/inter/500.css";
@@ -66,45 +67,63 @@
 
 :root {
   --radius: 0.5rem;
+  /* Warm off-white paper */
   --background: #fdfdfc;
   --foreground: #020817;
+
   --card: #ffffff;
   --card-foreground: #020817;
   --popover: #ffffff;
   --popover-foreground: #020817;
+
+  /* Deep steel blue — primary brand */
   --primary: #0f172a;
   --primary-foreground: #f8fafc;
-  --copper: #8b3a1a;
+
+  /* Deep rust copper — accent / CTAs (from hero image) */
+  --copper: #8B3A1A;
   --copper-foreground: #ffffff;
+
+  /* Cool steel — surfaces */
   --steel: #f1f5f9;
   --steel-foreground: #0f172a;
+
   --secondary: #f1f5f9;
   --secondary-foreground: #0f172a;
+
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
+
   --accent: #e2e8f0;
   --accent-foreground: #0f172a;
+
   --destructive: #ef4444;
   --destructive-foreground: #f8fafc;
+
   --success: #10b981;
   --success-foreground: #ffffff;
+
   --border: #e2e8f0;
   --input: #e2e8f0;
   --ring: #0f172a;
+
   --chart-1: #0f172a;
-  --chart-2: #8b3a1a;
+  --chart-2: #8B3A1A;
   --chart-3: #10b981;
   --chart-4: #3b82f6;
   --chart-5: #f59e0b;
+
   --sidebar: #0f172a;
   --sidebar-foreground: #f8fafc;
-  --sidebar-primary: #8b3a1a;
+  --sidebar-primary: #8B3A1A;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #1e293b;
   --sidebar-accent-foreground: #f8fafc;
   --sidebar-border: #1e293b;
-  --sidebar-ring: #8b3a1a;
-  --gradient-thermal: linear-gradient(135deg, #0f172a 0%, #1e293b 45%, #8b3a1a 100%);
+  --sidebar-ring: #8B3A1A;
+
+  /* Gradients & shadows */
+  --gradient-thermal: linear-gradient(135deg, #0f172a 0%, #1e293b 45%, #8B3A1A 100%);
   --gradient-surface: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   --shadow-soft: 0 1px 2px rgba(2, 8, 23, 0.06), 0 8px 24px rgba(2, 8, 23, 0.06);
   --shadow-elevated: 0 4px 12px rgba(2, 8, 23, 0.08), 0 24px 48px rgba(2, 8, 23, 0.12);
@@ -119,7 +138,7 @@
   --popover-foreground: #f8fafc;
   --primary: #f8fafc;
   --primary-foreground: #0f172a;
-  --copper: #8b3a1a;
+  --copper: #8B3A1A;
   --copper-foreground: #ffffff;
   --steel: #0f172a;
   --steel-foreground: #f8fafc;
@@ -135,7 +154,7 @@
   --success-foreground: #020817;
   --border: #1e293b;
   --input: #1e293b;
-  --ring: #8b3a1a;
+  --ring: #8B3A1A;
 }
 
 @layer base {
