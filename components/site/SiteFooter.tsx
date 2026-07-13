@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { Mail, Phone, MapPin, Facebook, Instagram, Twitter, Youtube } from "lucide-react";
-import { useSiteSettings } from "@/lib/settings";
+import { useSiteSettings } from "@/hooks/use-settings";
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+// import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
 export function SiteFooter() {
@@ -16,9 +16,7 @@ export function SiteFooter() {
  e.preventDefault();
  if (!email.includes("@")) return toast.error("Please enter a valid email");
  setLoading(true);
- const { error } = await supabase
- .from("newsletter_subscribers")
- .insert({ email: email.trim().toLowerCase() });
+ const error = null; // Mocked for phase 1
  setLoading(false);
  if (error && !error.message.includes("duplicate")) return toast.error("Could not subscribe");
  setEmail("");

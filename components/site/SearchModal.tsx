@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Search, X, ArrowRight, Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+// import { supabase } from "@/integrations/supabase/client";
 import { formatPKR } from "@/lib/format";
 
 type Hit = {
@@ -49,13 +49,9 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
  }
  timerRef.current = setTimeout(async () => {
  setLoading(true);
- const { data } = await supabase
- .from("products")
- .select("id,slug,name,brand,price_pkr,discount_price_pkr,cover_image_url")
- .eq("is_active", true)
- .ilike("name", `%${q.trim()}%`)
- .limit(8);
- setResults(data ?? []);
+ // Mocking search for Phase 1
+ const data: Hit[] = [];
+ setResults(data);
  setLoading(false);
  }, 280);
  return () => {
@@ -112,8 +108,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
  return (
  <li key={p.id}>
  <Link
- href="/product/$slug"
- params={{ slug: p.slug }}
+ href={`/product/${p.slug}`}
  onClick={onClose}
  className="flex items-center gap-3 px-4 py-3 hover:bg-secondary/60 transition-colors"
  >
@@ -162,8 +157,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
  </span>
  {q.trim() && (
  <Link
- href="/shop"
- search={{ q }}
+ href={`/shop?q=${q}`}
  onClick={onClose}
  className="inline-flex items-center gap-1 text-copper hover:underline"
  >

@@ -117,3 +117,35 @@ export async function updatePassword(
   await db.update(users).set({ passwordHash }).where(eq(users.id, userId));
   return {};
 }
+
+export async function forgotPassword(email: string): Promise<{ error?: string }> {
+  // In a real app we would generate a token and send an email.
+  // For Phase 2 we mock this step.
+  const user = await db.query.users.findFirst({
+    where: eq(users.email, email.toLowerCase().trim()),
+  });
+  if (!user) {
+    return {}; // Pretend success
+  }
+  console.log(`[MOCK EMAIL] Reset link: http://localhost:3000/reset-password?email=${encodeURIComponent(user.email)}`);
+  return {};
+}
+
+export async function resetPasswordWithEmail(email: string, newPassword: string): Promise<{ error?: string }> {
+  const user = await db.query.users.findFirst({
+    where: eq(users.email, email.toLowerCase().trim()),
+  });
+  if (!user) {
+    return { error: "Invalid request" };
+  }
+  if (newPassword.length < 8) {
+    return { error: "Password must be at least 8 characters" };
+  }
+  const passwordHash = await hashPassword(newPassword);
+  await db.update(users).set({ passwordHash }).where(eq(users.id, user.id));
+  return {};
+}
+
+export async function getSessionClient(): Promise<SessionUser | null> {
+  return await getUser();
+}
