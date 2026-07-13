@@ -1,4 +1,6 @@
-import { useSiteSettings } from "@/lib/settings";
+"use client";
+
+import { useSiteSettings } from "@/hooks/use-settings";
 
 export function WhatsAppButton() {
   const brand = useSiteSettings();

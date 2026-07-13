@@ -14,7 +14,7 @@ export default async function AccountLayout({
   children: React.ReactNode;
 }) {
   const user = await getUser();
-  
+
   if (!user) {
     redirect("/auth?redirect=/account");
   }
@@ -25,7 +25,7 @@ export default async function AccountLayout({
         My account
       </div>
       <h1 className="text-display text-4xl mb-10">Welcome back</h1>
-      
+
       <div className="grid lg:grid-cols-[240px_1fr] gap-8">
         <AccountSidebar isAdmin={user.role === "admin"} />
         <div>{children}</div>

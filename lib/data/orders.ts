@@ -33,6 +33,17 @@ export async function getOrderById(orderId: string, userId?: string) {
   return order;
 }
 
+export async function getOrderByNumberAndEmail(orderNumber: string, email: string) {
+  const order = await db.query.orders.findFirst({
+    where: (orders, { and, eq, ilike }) => and(
+      eq(orders.orderNumber, orderNumber.trim().toUpperCase()),
+      ilike(orders.email, email.trim())
+    ),
+    with: { items: true },
+  });
+  return order;
+}
+
 export async function getOrderItems(orderId: string) {
   return db.query.orderItems.findMany({
     where: eq(orderItems.orderId, orderId),

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import React, { useState, useTransition } from "react";
 import { MapPin, Plus, Edit2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { addAddressAction, deleteAddressAction } from "@/lib/data/address-actions";
@@ -22,15 +22,47 @@ type Address = {
 export function AddressListClient({ initialAddresses }: { initialAddresses: Address[] }) {
   const [showAdd, setShowAdd] = useState(false);
   const [isPending, startTransition] = useTransition();
+  const [newAddress, setNewAddress] = useState({
+    full_name: "",
+    phone: "",
+    line1: "",
+    line2: "",
+    city: "",
+    province: "",
+    postal_code: "",
+    country: "",
+  });
 
-  function handleSaveNew(data: any) {
+  function handleSaveNew(e?: React.FormEvent) {
+    if (e) e.preventDefault();
     startTransition(async () => {
+      const data = {
+        fullName: newAddress.full_name,
+        phone: newAddress.phone,
+        line1: newAddress.line1,
+        line2: newAddress.line2,
+        city: newAddress.city,
+        province: newAddress.province,
+        postalCode: newAddress.postal_code,
+        country: newAddress.country,
+        isDefault: false,
+      };
       const res = await addAddressAction(data);
       if (res.error) {
         toast.error(res.error);
       } else {
         toast.success("Address added");
         setShowAdd(false);
+        setNewAddress({
+          full_name: "",
+          phone: "",
+          line1: "",
+          line2: "",
+          city: "",
+          province: "",
+          postal_code: "",
+          country: "",
+        });
       }
     });
   }
@@ -66,11 +98,29 @@ export function AddressListClient({ initialAddresses }: { initialAddresses: Addr
       {showAdd && (
         <div className="surface-card p-6 border-copper border">
           <h3 className="font-semibold mb-4">Add new address</h3>
-          <AddressForm 
-            onSubmit={handleSaveNew}
-            onCancel={() => setShowAdd(false)}
-            loading={isPending}
-          />
+          <form onSubmit={handleSaveNew}>
+            <AddressForm 
+              value={newAddress}
+              onChange={setNewAddress}
+            />
+            <div className="mt-6 flex items-center gap-3">
+              <button
+                type="submit"
+                disabled={isPending}
+                className="rounded-md bg-foreground text-background hover:bg-foreground/90 transition-colors px-4 py-2 text-sm font-medium disabled:opacity-50"
+              >
+                {isPending ? "Saving..." : "Save Address"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowAdd(false)}
+                disabled={isPending}
+                className="rounded-md border border-input bg-background hover:bg-muted transition-colors px-4 py-2 text-sm font-medium disabled:opacity-50"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
         </div>
       )}
 

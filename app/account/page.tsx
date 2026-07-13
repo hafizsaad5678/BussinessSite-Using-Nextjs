@@ -9,17 +9,17 @@ export const metadata: Metadata = {
 
 export default async function AccountPage() {
   const user = await getUser();
-  
+
   // Layout already checks user, but TS needs it
   if (!user) return null;
 
   const profile = await getProfile(user.id);
-  
+
   return (
-    <ProfileClient 
-      email={user.email} 
-      initialFullName={profile?.fullName ?? ""} 
-      initialPhone={profile?.phone ?? ""} 
+    <ProfileClient
+      email={user.email}
+      initialFullName={profile?.fullName ?? ""}
+      initialPhone={profile?.phone ?? ""}
     />
   );
 }

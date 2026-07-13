@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * OrderStatusBadges — reusable row of status count pills for the orders page.
  * Pass in all orders and it computes counts per status.
