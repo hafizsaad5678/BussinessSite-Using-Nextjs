@@ -41,6 +41,7 @@ type SaveCategoryInput = {
   description: string | null;
   sortOrder: number;
   isActive: boolean;
+  imageUrl?: string | null;
 };
 
 export async function saveCategoryAction(input: SaveCategoryInput) {
@@ -57,6 +58,7 @@ export async function saveCategoryAction(input: SaveCategoryInput) {
           description: input.description,
           sortOrder: input.sortOrder,
           isActive: input.isActive,
+          imageUrl: input.imageUrl,
         })
         .where(eq(categories.id, input.id));
     } else {
@@ -66,6 +68,7 @@ export async function saveCategoryAction(input: SaveCategoryInput) {
         description: input.description,
         sortOrder: input.sortOrder,
         isActive: input.isActive,
+        imageUrl: input.imageUrl,
       });
     }
     revalidatePath("/admin/categories");

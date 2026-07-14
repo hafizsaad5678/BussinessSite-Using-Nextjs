@@ -8,6 +8,8 @@ import { ConfirmDialog } from "@/components/site/ConfirmDialog";
 import { inputCls } from "@/lib/styles";
 import { toggleCategoryActive, deleteCategoryAction, saveCategoryAction } from "@/app/admin/categories/actions";
 import { useRouter } from "next/navigation";
+import { optimizeImage } from "@/lib/compress-image";
+import { Upload } from "lucide-react";
 
 function slugify(s: string) {
   return s
@@ -154,11 +156,33 @@ function CategoryEditor({
     description: initial?.description ?? "",
     sort_order: initial?.sortOrder ?? 0,
     is_active: initial?.isActive ?? true,
+    image_url: initial?.imageUrl ?? "",
   });
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   function set<K extends keyof typeof form>(k: K, v: (typeof form)[K]) {
     setForm((f) => ({ ...f, [k]: v }));
+  }
+
+  async function onFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const optimizedFile = await optimizeImage(file);
+      const data = new FormData();
+      data.append("file", optimizedFile);
+      const res = await fetch("/api/upload", { method: "POST", body: data });
+      if (!res.ok) throw new Error("Upload failed");
+      const { url } = await res.json();
+      set("image_url", url);
+      toast.success("Image uploaded");
+    } catch (err: any) {
+      toast.error(err.message ?? "Upload failed");
+    } finally {
+      setUploading(false);
+    }
   }
 
   async function handleSave() {
@@ -171,6 +195,7 @@ function CategoryEditor({
       description: form.description || null,
       sortOrder: Number(form.sort_order),
       isActive: form.is_active,
+      imageUrl: form.image_url || null,
     });
     setSaving(false);
     if (res.error) {
@@ -227,6 +252,33 @@ function CategoryEditor({
               className={inputCls}
               placeholder="Short description of this category..."
             />
+          </Field>
+          <Field label="Category Image">
+            {form.image_url ? (
+              <div className="relative aspect-video bg-steel/30 rounded-md overflow-hidden flex items-center justify-center border border-border">
+                <img src={form.image_url} alt="Cover" className="max-h-full object-contain" />
+                <button
+                  onClick={() => set("image_url", "")}
+                  className="absolute top-2 right-2 bg-black/60 text-white p-1 rounded hover:bg-black"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            ) : (
+              <label className="flex flex-col items-center justify-center border-2 border-dashed border-border rounded-md p-8 cursor-pointer hover:border-copper hover:bg-copper/5 transition-colors">
+                <Upload className="h-6 w-6 text-muted-foreground mb-2" />
+                <span className="text-sm font-medium">
+                  {uploading ? "Uploading..." : "Click to upload image"}
+                </span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={onFile}
+                  disabled={uploading}
+                />
+              </label>
+            )}
           </Field>
           <div className="grid grid-cols-2 gap-4">
             <Field label="Sort Order">

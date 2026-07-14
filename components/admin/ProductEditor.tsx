@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { inputCls } from "@/lib/styles";
 import type { ShippingZones } from "@/lib/shipping";
 import { saveProduct } from "@/lib/data/admin-actions";
+import { optimizeImage } from "@/lib/compress-image";
 
 export type Category = { id: string; name: string; slug: string };
 type Product = any;
@@ -80,8 +81,9 @@ export function ProductEditor({ initial, categories, onClose, onSaved }: Props) 
     if (!file) return;
     setUploading(true);
     try {
+      const optimizedFile = await optimizeImage(file);
       const data = new FormData();
-      data.append("file", file);
+      data.append("file", optimizedFile);
       const res = await fetch("/api/upload", { method: "POST", body: data });
       if (!res.ok) throw new Error("Upload failed");
       const { url } = await res.json();
