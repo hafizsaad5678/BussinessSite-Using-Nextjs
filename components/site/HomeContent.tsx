@@ -7,7 +7,7 @@ import { ProductCard, type ProductCardData } from "@/components/site/ProductCard
 import useEmblaCarousel from "embla-carousel-react";
 import { catImg } from "@/lib/cat-images";
 
-const hero = "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=1200&q=80";
+const hero = process.env.NEXT_PUBLIC_IMG_HERO || "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=1200&q=80";
 
 function ReviewCard({ review }: { review: { id: string; rating: number; title: string | null; body: string | null } }) {
   const initial = (review.title || "C")[0].toUpperCase();

@@ -127,7 +127,8 @@ export async function forgotPassword(email: string): Promise<{ error?: string }>
   if (!user) {
     return {}; // Pretend success
   }
-  console.log(`[MOCK EMAIL] Reset link: http://localhost:3000/reset-password?email=${encodeURIComponent(user.email)}`);
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  console.log(`[MOCK EMAIL] Reset link: ${appUrl}/reset-password?email=${encodeURIComponent(user.email)}`);
   return {};
 }
 
