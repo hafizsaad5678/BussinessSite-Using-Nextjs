@@ -27,7 +27,12 @@ export async function updateSiteSettingsAction(input: UpdateSettingsInput) {
   if (user?.role !== "admin") return { error: "Unauthorized" };
 
   try {
-    await db.update(siteSettings).set(input).where(eq(siteSettings.id, 1));
+    const existing = await db.select().from(siteSettings).limit(1);
+    if (existing.length === 0) {
+      await db.insert(siteSettings).values(input);
+    } else {
+      await db.update(siteSettings).set(input).where(eq(siteSettings.id, existing[0].id));
+    }
     revalidatePath("/admin/settings");
     revalidatePath("/");
     return { success: true };

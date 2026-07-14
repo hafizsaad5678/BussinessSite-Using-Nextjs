@@ -62,9 +62,15 @@ export async function updateOrderStatus(
   orderId: string,
   status: string,
 ) {
+  const updateData: any = { status: status as any, updatedAt: new Date() };
+  
+  if (status === "payment_verified" || status === "paid") {
+    updateData.paymentStatus = "succeeded";
+  }
+
   await db
     .update(orders)
-    .set({ status: status as any, updatedAt: new Date() })
+    .set(updateData)
     .where(eq(orders.id, orderId));
 }
 
