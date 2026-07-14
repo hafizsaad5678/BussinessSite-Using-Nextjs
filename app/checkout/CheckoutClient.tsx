@@ -59,9 +59,10 @@ type Props = {
   savedAddresses: SavedAddress[];
   initialEmail: string;
   initialCoupon: string;
+  siteSettings?: any;
 };
 
-export function CheckoutClient({ cartRows, savedAddresses, initialEmail, initialCoupon }: Props) {
+export function CheckoutClient({ cartRows, savedAddresses, initialEmail, initialCoupon, siteSettings }: Props) {
   const router = useRouter();
   const [placing, startTransition] = useTransition();
   const [email, setEmail] = useState(initialEmail);
@@ -245,10 +246,10 @@ export function CheckoutClient({ cartRows, savedAddresses, initialEmail, initial
           {/* Payment method */}
           <div className="surface-card p-6 space-y-4">
             <h2 className="text-display text-xl">Payment method</h2>
-            <PaymentMethodSelector selected={paymentMethod} onChange={(m) => setPaymentMethod(m)} />
-            {paymentMethod === "bank" && <BankTransferInfo />}
+            <PaymentMethodSelector selected={paymentMethod} onChange={(m) => setPaymentMethod(m)} siteSettings={siteSettings} />
+            {paymentMethod === "bank" && <BankTransferInfo siteSettings={siteSettings} />}
             {(paymentMethod === "easypaisa" || paymentMethod === "jazzcash") && (
-              <MobileWalletInfo method={paymentMethod} total={total} />
+              <MobileWalletInfo method={paymentMethod} total={total} siteSettings={siteSettings} />
             )}
           </div>
 

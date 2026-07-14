@@ -9,11 +9,6 @@ import { Banknote, CreditCard, Smartphone, Building2 } from "lucide-react";
 import { formatPKR } from "@/lib/format";
 import { type PaymentMethod } from "@/lib/data/checkout";
 
-const BRAND = {
-  company_name: "Asif Brothers",
-  phone: "+92-300-0000000",
-};
-
 type Option = {
   id: PaymentMethod | "card";
   label: string;
@@ -26,7 +21,7 @@ const OPTIONS: Option[] = [
   {
     id: "cod",
     label: "Cash on Delivery",
-    desc: "Pay in cash when your geyser arrives.",
+    desc: "Pay in cash when your order arrives.",
     icon: <Banknote className="h-5 w-5 text-copper mt-0.5" />,
   },
   {
@@ -59,9 +54,10 @@ const OPTIONS: Option[] = [
 type SelectorProps = {
   selected: PaymentMethod;
   onChange: (m: PaymentMethod) => void;
+  siteSettings?: any;
 };
 
-export function PaymentMethodSelector({ selected, onChange }: SelectorProps) {
+export function PaymentMethodSelector({ selected, onChange, siteSettings }: SelectorProps) {
   return (
     <div className="space-y-2">
       {OPTIONS.map((opt) => (
@@ -95,45 +91,55 @@ export function PaymentMethodSelector({ selected, onChange }: SelectorProps) {
   );
 }
 
-export function BankTransferInfo() {
+export function BankTransferInfo({ siteSettings }: { siteSettings?: any }) {
+  const bank = siteSettings?.bankName || "Your Bank";
+  const accountName = siteSettings?.bankAccountName || siteSettings?.companyName || "Your Company";
+  const accountNumber = siteSettings?.bankAccountNumber || "N/A";
+  const iban = siteSettings?.bankIban || "N/A";
+  const branch = siteSettings?.bankBranch || "Main Branch";
+  const phone = siteSettings?.whatsapp || siteSettings?.phone || "our WhatsApp number";
+
   return (
     <div className="rounded-md border border-blue-500/30 bg-blue-500/5 p-4 text-sm space-y-2">
       <div className="font-semibold text-foreground">Bank Transfer Details</div>
       <div className="space-y-1 text-muted-foreground">
-        <div><span className="text-foreground font-medium">Bank:</span> HBL (Habib Bank Limited)</div>
-        <div><span className="text-foreground font-medium">Account name:</span> {BRAND.company_name}</div>
-        <div><span className="text-foreground font-medium">Account #:</span> 0123-4567890-03</div>
-        <div><span className="text-foreground font-medium">IBAN:</span> PK36HABB0000123456789003</div>
-        <div><span className="text-foreground font-medium">Branch:</span> Gujranwala Main Branch</div>
+        <div><span className="text-foreground font-medium">Bank:</span> {bank}</div>
+        <div><span className="text-foreground font-medium">Account name:</span> {accountName}</div>
+        <div><span className="text-foreground font-medium">Account #:</span> {accountNumber}</div>
+        <div><span className="text-foreground font-medium">IBAN:</span> {iban}</div>
+        <div><span className="text-foreground font-medium">Branch:</span> {branch}</div>
       </div>
       <p className="text-xs text-muted-foreground border-t border-blue-500/20 pt-2">
         After transferring, WhatsApp your receipt to{" "}
-        <span className="text-foreground font-medium">{BRAND.phone}</span> with your order number.
+        <span className="text-foreground font-medium">{phone}</span> with your order number.
         Your order will be confirmed within 2 working hours.
       </p>
     </div>
   );
 }
 
-export function MobileWalletInfo({ method, total }: { method: "easypaisa" | "jazzcash"; total: number }) {
+export function MobileWalletInfo({ method, total, siteSettings }: { method: "easypaisa" | "jazzcash"; total: number; siteSettings?: any }) {
   const isEp = method === "easypaisa";
   const name = isEp ? "Easypaisa" : "JazzCash";
   const colorClass = isEp
     ? "border-green-500/30 bg-green-500/5"
     : "border-red-500/30 bg-red-500/5";
-  const number = "0309-8663850";
+  const number = isEp ? siteSettings?.easypaisaNumber : siteSettings?.jazzcashNumber;
+  const displayNum = number || "N/A";
+  const phone = siteSettings?.whatsapp || siteSettings?.phone || "our WhatsApp number";
+  const accountName = siteSettings?.companyName || "Your Company";
 
   return (
     <div className={`rounded-md border p-4 text-sm space-y-2 ${colorClass}`}>
       <div className="font-semibold text-foreground">{name} Payment Details</div>
       <div className="space-y-1 text-muted-foreground">
-        <div><span className="text-foreground font-medium">Account name:</span> {BRAND.company_name}</div>
-        <div><span className="text-foreground font-medium">Mobile number:</span> {number}</div>
+        <div><span className="text-foreground font-medium">Account name:</span> {accountName}</div>
+        <div><span className="text-foreground font-medium">Mobile number:</span> {displayNum}</div>
         <div><span className="text-foreground font-medium">Amount:</span> {formatPKR(total)}</div>
       </div>
       <p className="text-xs text-muted-foreground border-t border-border pt-2">
         Send <strong>{formatPKR(total)}</strong> to the above number via {name}, then WhatsApp the
-        payment screenshot to <span className="text-foreground font-medium">{BRAND.phone}</span>{" "}
+        payment screenshot to <span className="text-foreground font-medium">{phone}</span>{" "}
         with your order number.
       </p>
     </div>

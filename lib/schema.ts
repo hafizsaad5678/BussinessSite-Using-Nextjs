@@ -291,6 +291,16 @@ export const siteSettings = pgTable("site_settings", {
   whatsapp: text("whatsapp").notNull(),
   email: text("email").notNull(),
   address: text("address").notNull(),
+  
+  // Payment Config
+  bankName: text("bank_name"),
+  bankAccountName: text("bank_account_name"),
+  bankAccountNumber: text("bank_account_number"),
+  bankIban: text("bank_iban"),
+  bankBranch: text("bank_branch"),
+  easypaisaNumber: text("easypaisa_number"),
+  jazzcashNumber: text("jazzcash_number"),
+
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

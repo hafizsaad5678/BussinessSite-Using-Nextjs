@@ -1,5 +1,7 @@
 <!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# E-Commerce App Guidelines
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+- This is a Next.js 15+ application using App Router.
+- Database access uses Drizzle ORM.
+- Authentication uses a custom iron-session setup (do not use NextAuth/Auth.js).
 <!-- END:nextjs-agent-rules -->

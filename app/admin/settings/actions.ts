@@ -13,6 +13,13 @@ type UpdateSettingsInput = {
   whatsapp: string;
   email: string;
   address: string;
+  bankName?: string | null;
+  bankAccountName?: string | null;
+  bankAccountNumber?: string | null;
+  bankIban?: string | null;
+  bankBranch?: string | null;
+  easypaisaNumber?: string | null;
+  jazzcashNumber?: string | null;
 };
 
 export async function updateSiteSettingsAction(input: UpdateSettingsInput) {

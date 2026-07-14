@@ -37,6 +37,13 @@ export function AdminSettingsClient({ initialSettings }: { initialSettings: any 
       whatsapp: form.whatsapp,
       email: form.email,
       address: form.address,
+      bankName: form.bankName,
+      bankAccountName: form.bankAccountName,
+      bankAccountNumber: form.bankAccountNumber,
+      bankIban: form.bankIban,
+      bankBranch: form.bankBranch,
+      easypaisaNumber: form.easypaisaNumber,
+      jazzcashNumber: form.jazzcashNumber,
     });
     setLoading(false);
 
@@ -141,6 +148,85 @@ export function AdminSettingsClient({ initialSettings }: { initialSettings: any 
             onChange={(e) => setForm({ ...form, address: e.target.value })}
           />
         </label>
+
+        <div className="pt-6 border-t border-border mt-6">
+          <div className="text-xs uppercase tracking-wider text-copper font-semibold mb-4">
+            Payment Methods
+          </div>
+          <div className="grid sm:grid-cols-2 gap-5 mb-5">
+            <label className="block">
+              <span className="block text-sm font-medium mb-1.5">Bank Name</span>
+              <input
+                type="text"
+                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                value={form.bankName || ""}
+                onChange={(e) => setForm({ ...form, bankName: e.target.value })}
+                placeholder="e.g. HBL"
+              />
+            </label>
+            <label className="block">
+              <span className="block text-sm font-medium mb-1.5">Account Name</span>
+              <input
+                type="text"
+                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                value={form.bankAccountName || ""}
+                onChange={(e) => setForm({ ...form, bankAccountName: e.target.value })}
+              />
+            </label>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-5 mb-5">
+            <label className="block">
+              <span className="block text-sm font-medium mb-1.5">Account Number</span>
+              <input
+                type="text"
+                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                value={form.bankAccountNumber || ""}
+                onChange={(e) => setForm({ ...form, bankAccountNumber: e.target.value })}
+              />
+            </label>
+            <label className="block">
+              <span className="block text-sm font-medium mb-1.5">IBAN</span>
+              <input
+                type="text"
+                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                value={form.bankIban || ""}
+                onChange={(e) => setForm({ ...form, bankIban: e.target.value })}
+              />
+            </label>
+          </div>
+          <label className="block mb-6">
+            <span className="block text-sm font-medium mb-1.5">Bank Branch</span>
+            <input
+              type="text"
+              className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+              value={form.bankBranch || ""}
+              onChange={(e) => setForm({ ...form, bankBranch: e.target.value })}
+            />
+          </label>
+
+          <div className="grid sm:grid-cols-2 gap-5">
+            <label className="block">
+              <span className="block text-sm font-medium mb-1.5">Easypaisa Number</span>
+              <input
+                type="text"
+                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                value={form.easypaisaNumber || ""}
+                onChange={(e) => setForm({ ...form, easypaisaNumber: e.target.value })}
+                placeholder="03001234567"
+              />
+            </label>
+            <label className="block">
+              <span className="block text-sm font-medium mb-1.5">JazzCash Number</span>
+              <input
+                type="text"
+                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                value={form.jazzcashNumber || ""}
+                onChange={(e) => setForm({ ...form, jazzcashNumber: e.target.value })}
+                placeholder="03001234567"
+              />
+            </label>
+          </div>
+        </div>
 
         <div className="pt-4 border-t border-border flex justify-end">
           <button
