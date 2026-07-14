@@ -3,6 +3,7 @@
 import { useMemo, useState, useEffect } from "react";
 import { ProductCard, type ProductCardData } from "@/components/site/ProductCard";
 import { ShopFilters } from "@/components/shop/ShopFilters";
+import { catImg } from "@/lib/cat-images";
 
 export function ShopClient({ products, cats, searchParams }: any) {
   const [q, setQ] = useState(searchParams.q ?? "");
@@ -72,13 +73,6 @@ export function ShopClient({ products, cats, searchParams }: any) {
     setSort("new");
   }
 
-  // fallback images mapper
-  const catImg: Record<string, string> = {
-    electric: "/product-electric.jpg",
-    gas: "/product-gas.jpg",
-    instant: "/product-instant.jpg",
-    solar: "/product-solar.jpg",
-  };
 
   return (
     <section className="container-page py-12 md:py-16">

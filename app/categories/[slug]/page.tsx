@@ -5,13 +5,14 @@ import { ProductCard, type ProductCardData } from "@/components/site/ProductCard
 import type { Metadata } from "next";
 
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
   return {
-    title: `${params.slug} geysers Asif Brothers`,
-    description: `Shop ${params.slug} geysers from Asif Brothers.`,
+    title: `${slug} geysers — Asif Brothers`,
+    description: `Shop ${slug} geysers from Asif Brothers.`,
   };
 }
 
@@ -23,8 +24,9 @@ const catImg: Record<string, string> = {
 };
 
 export default async function CategoryPage({ params }: Props) {
-  const data = await getCategoryWithProducts(params.slug);
-  
+  const { slug } = await params;
+  const data = await getCategoryWithProducts(slug);
+
   if (!data) {
     notFound();
   }
@@ -48,10 +50,11 @@ export default async function CategoryPage({ params }: Props) {
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {products.map((p) => (
-            <ProductCard key={p.id} p={p as unknown as ProductCardData} fallbackImg={catImg[params.slug]} />
+            <ProductCard key={p.id} p={p as unknown as ProductCardData} fallbackImg={catImg[slug]} />
           ))}
         </div>
       )}
     </section>
   );
 }
+

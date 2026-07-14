@@ -11,12 +11,8 @@ import { updateCartQuantity, removeFromCart, validateCoupon } from "@/lib/data/c
 import { OrderSummaryPanel } from "@/components/site/OrderSummaryPanel";
 import { CouponInput } from "@/components/site/CouponInput";
 
-const catImg: Record<string, string> = {
-  electric: "/product-electric.jpg",
-  gas: "/product-gas.jpg",
-  instant: "/product-instant.jpg",
-  solar: "/product-solar.jpg",
-};
+import { catImg } from "@/lib/cat-images";
+import { notifyCartChange } from "@/hooks/use-cart-count";
 
 type CartItem = {
   id: string;

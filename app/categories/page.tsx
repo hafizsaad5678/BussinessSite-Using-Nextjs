@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getCategoriesWithCount } from "@/lib/data/categories";
+import { catImg } from "@/lib/cat-images";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -7,12 +8,7 @@ export const metadata: Metadata = {
   description: "Browse geysers by type: electric, gas, instant, and solar.",
 };
 
-const catImg: Record<string, string> = {
-  electric: "/product-electric.jpg",
-  gas: "/product-gas.jpg",
-  instant: "/product-instant.jpg",
-  solar: "/product-solar.jpg",
-};
+
 
 export default async function CategoriesPage() {
   const cats = await getCategoriesWithCount();

@@ -10,6 +10,7 @@ import { ReviewsSection } from "@/components/site/ReviewsSection";
 import { ProductCard, type ProductCardData } from "@/components/site/ProductCard";
 import { addToCart, addToWishlist } from "@/lib/data/cart-actions";
 import { addToCompare } from "@/lib/compare";
+import { notifyCartChange } from "@/hooks/use-cart-count";
 
 export function ProductDetailClient({ p, related, signedIn, recentlyViewed }: any) {
   const [qty, setQty] = useState(1);
@@ -56,6 +57,11 @@ export function ProductDetailClient({ p, related, signedIn, recentlyViewed }: an
       toast.error(result.error);
     } else {
       toast.success("Added to cart");
+      // Re-fetch count and notify header badge
+      fetch("/api/cart/count")
+        .then((r) => r.json())
+        .then((data) => notifyCartChange(data.count ?? 0))
+        .catch(() => {});
     }
   }
 
@@ -106,8 +112,10 @@ export function ProductDetailClient({ p, related, signedIn, recentlyViewed }: an
         <ArrowLeft className="h-4 w-4" /> Back to shop
       </Link>
 
-      <div className="grid lg:grid-cols-2 gap-12">
-        <ImageGallery images={galleryImages} productName={p.name} />
+      <div className="grid lg:grid-cols-2 gap-12 items-start">
+        <div className="lg:sticky lg:top-20">
+          <ImageGallery images={galleryImages} productName={p.name} />
+        </div>
 
         <div className="space-y-6">
           <div>

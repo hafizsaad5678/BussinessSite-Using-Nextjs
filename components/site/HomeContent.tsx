@@ -5,17 +5,9 @@ import { useEffect, useState, useCallback } from "react";
 import { ArrowRight, ShieldCheck, Truck, Wrench, Star, MessageCircle, Zap, ThumbsUp, ChevronLeft, ChevronRight } from "lucide-react";
 import { ProductCard, type ProductCardData } from "@/components/site/ProductCard";
 import useEmblaCarousel from "embla-carousel-react";
+import { catImg } from "@/lib/cat-images";
 
-// You might need to import a generic hero image if you don't have it in public
-// For now we assume there's an image at `/hero-geyser.jpg` or we use a div
-const hero = "/hero-geyser.jpg"; 
-
-const catImg: Record<string, string> = {
-  electric: "/product-electric.jpg",
-  gas: "/product-gas.jpg",
-  instant: "/product-instant.jpg",
-  solar: "/product-solar.jpg",
-};
+const hero = "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=1200&q=80";
 
 function ReviewCard({ review }: { review: { id: string; rating: number; title: string | null; body: string | null } }) {
   const initial = (review.title || "C")[0].toUpperCase();

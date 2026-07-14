@@ -4,8 +4,8 @@ import Link from "next/link";
 import { ShoppingCart, Heart, User, Menu, X, Search } from "lucide-react";
 import { useState } from "react";
 import { useSiteSettings } from "@/hooks/use-settings";
-
 import { useAuth } from "@/hooks/use-auth";
+import { useCartCount } from "@/hooks/use-cart-count";
 import { SearchModal } from "./SearchModal";
 import { useEffect } from "react";
 
@@ -22,6 +22,7 @@ export function SiteHeader() {
     const [searchOpen, setSearchOpen] = useState(false);
     const { signedIn, userName } = useAuth();
     const brand = useSiteSettings();
+    const cartCount = useCartCount();
 
     // Cmd/Ctrl+K shortcut to open search
     useEffect(() => {
@@ -92,13 +93,18 @@ export function SiteHeader() {
                     <Heart className="h-4 w-4" />
                 </Link>
 
-                {/* Cart */}
+                {/* Cart with live count badge */}
                 <Link
                     href="/cart"
-                    className="grid h-9 w-9 place-items-center rounded-md text-muted-foreground hover:bg-copper hover:text-copper-foreground transition-colors"
+                    className="relative grid h-9 w-9 place-items-center rounded-md text-muted-foreground hover:bg-copper hover:text-copper-foreground transition-colors"
                     aria-label="Cart"
                 >
                     <ShoppingCart className="h-4 w-4" />
+                    {cartCount > 0 && (
+                        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-copper text-[10px] font-bold text-white leading-none">
+                            {cartCount > 99 ? "99+" : cartCount}
+                        </span>
+                    )}
                 </Link>
 
                 {/* Account button (desktop only) */}

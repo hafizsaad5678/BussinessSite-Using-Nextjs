@@ -5,19 +5,21 @@ import { ProductDetailClient } from "./ProductDetailClient";
 import type { Metadata } from "next";
 
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
   return {
-    title: `${params.slug} Asif Brothers`,
-    description: `View specifications and price for ${params.slug} from Asif Brothers.`,
+    title: `${slug} — Asif Brothers`,
+    description: `View specifications and price for ${slug} from Asif Brothers.`,
   };
 }
 
 export default async function ProductPage({ params }: Props) {
-  const p = await getProductBySlug(params.slug);
-  
+  const { slug } = await params;
+  const p = await getProductBySlug(slug);
+
   if (!p) {
     notFound();
   }
@@ -32,7 +34,7 @@ export default async function ProductPage({ params }: Props) {
       p={p}
       related={related}
       signedIn={!!user}
-      recentlyViewed={[]} // For now, empty array; could be populated on client
+      recentlyViewed={[]}
     />
   );
 }
