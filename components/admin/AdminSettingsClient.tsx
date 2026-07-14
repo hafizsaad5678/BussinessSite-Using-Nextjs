@@ -44,6 +44,7 @@ export function AdminSettingsClient({ initialSettings }: { initialSettings: any 
       bankBranch: form.bankBranch,
       easypaisaNumber: form.easypaisaNumber,
       jazzcashNumber: form.jazzcashNumber,
+      mapUrl: form.mapUrl,
     });
     setLoading(false);
 
@@ -147,6 +148,30 @@ export function AdminSettingsClient({ initialSettings }: { initialSettings: any 
             value={form.address}
             onChange={(e) => setForm({ ...form, address: e.target.value })}
           />
+        </label>
+
+        <label className="block">
+          <span className="block text-sm font-medium mb-1.5">Google Maps Embed URL (for Contact Page)</span>
+          <input
+            type="text"
+            placeholder="Paste Google Maps embed code or URL — we'll extract it automatically"
+            className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+            value={form.mapUrl || ""}
+            onChange={(e) => {
+              let url = e.target.value.trim();
+
+              // If user pasted full <iframe> HTML, extract the src URL
+              const srcMatch = url.match(/src=["']([^"']+)["']/);
+              if (srcMatch) {
+                url = srcMatch[1];
+              }
+
+              setForm({ ...form, mapUrl: url });
+            }}
+          />
+          <p className="text-[11px] text-muted-foreground mt-1">
+            Go to Google Maps → Share → &quot;Embed a map&quot; → paste the entire embed code or just the URL
+          </p>
         </label>
 
         <div className="pt-6 border-t border-border mt-6">

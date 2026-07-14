@@ -20,6 +20,7 @@ type UpdateSettingsInput = {
   bankBranch?: string | null;
   easypaisaNumber?: string | null;
   jazzcashNumber?: string | null;
+  mapUrl?: string | null;
 };
 
 export async function updateSiteSettingsAction(input: UpdateSettingsInput) {

@@ -95,13 +95,16 @@ export function ContactClient() {
             />
             <Info icon={MapPin} title="Head office" body={brand.address} />
             <div className="surface-card overflow-hidden h-64 relative bg-accent/30 flex items-center justify-center text-sm text-muted-foreground">
-              {showMap ? (
+              {showMap && brand.mapUrl ? (
                 <iframe
-                  title="Asif Brothers location"
-                  src="https://www.google.com/maps?q=Gujranwala+Pakistan&output=embed"
+                  title="Location map"
+                  src={brand.mapUrl}
                   className="w-full h-full border-0 absolute inset-0"
                   loading="lazy"
+                  allowFullScreen
                 />
+              ) : showMap ? (
+                <span>Map URL not configured in settings.</span>
               ) : (
                 <span>Loading map...</span>
               )}

@@ -300,6 +300,7 @@ export const siteSettings = pgTable("site_settings", {
   bankBranch: text("bank_branch"),
   easypaisaNumber: text("easypaisa_number"),
   jazzcashNumber: text("jazzcash_number"),
+  mapUrl: text("map_url"),
 
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });

@@ -11,6 +11,7 @@ export async function getSiteSettings() {
       whatsapp: "",
       email: "",
       address: "",
+      mapUrl: "",
     };
   }
 

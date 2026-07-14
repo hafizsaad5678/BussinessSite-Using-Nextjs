@@ -44,7 +44,7 @@ export function SiteHeader() {
                     <span className="thermal-gradient grid h-9 w-9 place-items-center rounded-md font-display text-lg font-semibold">
                         A
                     </span>
-                    <span className="text-display text-lg leading-none">{brand.company_name}</span>
+                    <span className="text-display text-lg leading-none">{brand.companyName}</span>
                 </Link>
 
                 {/* Desktop nav */}

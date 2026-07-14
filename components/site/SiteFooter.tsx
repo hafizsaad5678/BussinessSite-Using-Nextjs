@@ -30,7 +30,7 @@ export function SiteFooter() {
                         <span className="thermal-gradient grid h-9 w-9 place-items-center rounded-md font-display text-lg font-semibold">
                             A
                         </span>
-                        <span className="text-display text-xl">{brand.company_name}</span>
+                        <span className="text-display text-xl">{brand.companyName}</span>
                     </div>
                     <p className="text-sm text-sidebar-foreground/70 max-w-md">
                         {brand.tagline}. Reliable electric, gas, instant and solar geysers built for Pakistani
@@ -141,7 +141,7 @@ export function SiteFooter() {
                     </div>
                     <div className="flex items-center gap-4">
                         <span>
-                            © {new Date().getFullYear()} {brand.company_name}
+                            © {new Date().getFullYear()} {brand.companyName}
                         </span>
                     </div>
                 </div>

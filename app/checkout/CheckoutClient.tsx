@@ -13,6 +13,7 @@ import { OrderSummaryPanel } from "@/components/site/OrderSummaryPanel";
 import { CouponInput } from "@/components/site/CouponInput";
 import { AddressForm } from "@/components/checkout/AddressForm";
 import { PaymentMethodSelector, BankTransferInfo, MobileWalletInfo } from "@/components/checkout/PaymentMethodSelector";
+import { notifyCartChange } from "@/hooks/use-cart-count";
 
 const inputCls = "w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring";
 
@@ -138,6 +139,7 @@ export function CheckoutClient({ cartRows, savedAddresses, initialEmail, initial
       }
 
       toast.success("Order placed!");
+      notifyCartChange(0);
       router.push(`/order-confirmation/${result.orderId}`);
     });
   }
