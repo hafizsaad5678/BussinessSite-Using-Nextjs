@@ -6,6 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { ShoppingCart } from "lucide-react";
 import { addToCart } from "@/lib/data/cart-actions";
+import { notifyCartChange } from "@/hooks/use-cart-count";
 
 export type ProductCardData = {
   id: string;
@@ -48,6 +49,10 @@ export function ProductCard({
       toast.error(result.error);
     } else {
       toast.success("Added to cart");
+      fetch("/api/cart/count")
+        .then((r) => r.json())
+        .then((data) => notifyCartChange(data.count ?? 0))
+        .catch(() => {});
     }
   }
 

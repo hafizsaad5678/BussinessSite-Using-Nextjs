@@ -55,6 +55,11 @@ export function CartClient({ initialItems, signedIn }: Props) {
   })));
   const total = Math.max(0, subtotal - discount + shipping);
 
+  function notifyLocalChange(newItems: CartItem[]) {
+    const totalCount = newItems.reduce((acc, curr) => acc + curr.quantity, 0);
+    notifyCartChange(totalCount);
+  }
+
   function handleQty(item: CartItem, newQty: number) {
     if (newQty < 0) return;
     setUpdatingId(item.productId);
@@ -65,13 +70,15 @@ export function CartClient({ initialItems, signedIn }: Props) {
         toast.error(result.error);
       } else {
         if (newQty === 0) {
-          setItems((prev) => prev.filter((i) => i.productId !== item.productId));
+          const next = items.filter((i) => i.productId !== item.productId);
+          setItems(next);
+          notifyLocalChange(next);
         } else {
-          setItems((prev) =>
-            prev.map((i) =>
-              i.productId === item.productId ? { ...i, quantity: newQty } : i,
-            ),
+          const next = items.map((i) =>
+            i.productId === item.productId ? { ...i, quantity: newQty } : i,
           );
+          setItems(next);
+          notifyLocalChange(next);
         }
       }
       setUpdatingId(null);
@@ -85,7 +92,9 @@ export function CartClient({ initialItems, signedIn }: Props) {
       if (result?.error) {
         toast.error(result.error);
       } else {
-        setItems((prev) => prev.filter((i) => i.productId !== item.productId));
+        const next = items.filter((i) => i.productId !== item.productId);
+        setItems(next);
+        notifyLocalChange(next);
       }
       setUpdatingId(null);
     });
