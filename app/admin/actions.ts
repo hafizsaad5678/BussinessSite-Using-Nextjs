@@ -3,11 +3,11 @@
 import { db } from "@/lib/db";
 import { contactMessages, products } from "@/lib/schema";
 import { eq, and, ne, lt, desc, asc } from "drizzle-orm";
-import { getUser } from "@/lib/auth/session";
+import { requireAdminAction } from "@/lib/auth/session";
 
 export async function getAdminNotifications() {
-  const user = await getUser();
-  if (user?.role !== "admin") return { unread: [], lowStock: [] };
+  const authError = await requireAdminAction();
+  if (authError) return { unread: [], lowStock: [] };
 
   const unread = await db.query.contactMessages.findMany({
     where: and(

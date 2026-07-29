@@ -9,8 +9,7 @@ export async function removeFromWishlistAction(id: string): Promise<{ error?: st
   if (!user) return { error: "Not signed in" };
 
   try {
-    // Should ideally check ownership
-    await removeFromWishlist(id);
+    await removeFromWishlist(id, user.id);
     revalidatePath("/account/wishlist");
     return { success: true };
   } catch (err: any) {

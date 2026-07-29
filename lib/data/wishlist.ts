@@ -25,6 +25,12 @@ export async function addToWishlist(userId: string, productId: string) {
   return { duplicate: false };
 }
 
-export async function removeFromWishlist(id: string) {
-  await db.delete(wishlistItems).where(eq(wishlistItems.id, id));
+export async function removeFromWishlist(id: string, userId: string) {
+  const result = await db
+    .delete(wishlistItems)
+    .where(and(eq(wishlistItems.id, id), eq(wishlistItems.userId, userId)))
+    .returning({ id: wishlistItems.id });
+  if (result.length === 0) {
+    throw new Error("Wishlist item not found");
+  }
 }

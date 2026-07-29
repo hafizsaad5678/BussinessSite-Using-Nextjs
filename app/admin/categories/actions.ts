@@ -3,12 +3,13 @@
 import { db } from "@/lib/db";
 import { categories } from "@/lib/schema";
 import { eq } from "drizzle-orm";
-import { getUser } from "@/lib/auth/session";
+import { requireAdminAction } from "@/lib/auth/session";
+import { saveCategorySchema } from "@/lib/validation/admin";
 import { revalidatePath } from "next/cache";
 
 export async function toggleCategoryActive(id: string, isActive: boolean) {
-  const user = await getUser();
-  if (user?.role !== "admin") return { error: "Unauthorized" };
+  const authError = await requireAdminAction();
+  if (authError) return authError;
 
   try {
     await db.update(categories).set({ isActive }).where(eq(categories.id, id));
@@ -21,8 +22,8 @@ export async function toggleCategoryActive(id: string, isActive: boolean) {
 }
 
 export async function deleteCategoryAction(id: string) {
-  const user = await getUser();
-  if (user?.role !== "admin") return { error: "Unauthorized" };
+  const authError = await requireAdminAction();
+  if (authError) return authError;
 
   try {
     await db.delete(categories).where(eq(categories.id, id));
@@ -45,8 +46,8 @@ type SaveCategoryInput = {
 };
 
 export async function saveCategoryAction(input: SaveCategoryInput) {
-  const user = await getUser();
-  if (user?.role !== "admin") return { error: "Unauthorized" };
+  const authError = await requireAdminAction();
+  if (authError) return authError;
 
   try {
     if (input.id) {

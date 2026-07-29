@@ -3,12 +3,12 @@
 import { db } from "@/lib/db";
 import { products } from "@/lib/schema";
 import { eq } from "drizzle-orm";
-import { getUser } from "@/lib/auth/session";
+import { requireAdminAction } from "@/lib/auth/session";
 import { revalidatePath } from "next/cache";
 
 export async function toggleProductField(id: string, field: "isActive" | "isFeatured", value: boolean) {
-  const user = await getUser();
-  if (user?.role !== "admin") return { error: "Unauthorized" };
+  const authError = await requireAdminAction();
+  if (authError) return authError;
 
   try {
     await db.update(products).set({ [field]: value }).where(eq(products.id, id));
@@ -21,8 +21,8 @@ export async function toggleProductField(id: string, field: "isActive" | "isFeat
 }
 
 export async function updateProductStock(id: string, stock: number) {
-  const user = await getUser();
-  if (user?.role !== "admin") return { error: "Unauthorized" };
+  const authError = await requireAdminAction();
+  if (authError) return authError;
 
   try {
     await db.update(products).set({ stock }).where(eq(products.id, id));
@@ -35,8 +35,8 @@ export async function updateProductStock(id: string, stock: number) {
 }
 
 export async function deleteProductAction(id: string) {
-  const user = await getUser();
-  if (user?.role !== "admin") return { error: "Unauthorized" };
+  const authError = await requireAdminAction();
+  if (authError) return authError;
 
   try {
     await db.delete(products).where(eq(products.id, id));

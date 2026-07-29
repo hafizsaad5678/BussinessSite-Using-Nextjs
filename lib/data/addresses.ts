@@ -29,6 +29,7 @@ export async function createAddress(
 
 export async function updateAddress(
   id: string,
+  userId: string,
   data: Partial<{
     label: string;
     fullName: string;
@@ -40,9 +41,22 @@ export async function updateAddress(
     postalCode: string;
   }>,
 ) {
-  await db.update(addresses).set(data).where(eq(addresses.id, id));
+  const result = await db
+    .update(addresses)
+    .set(data)
+    .where(and(eq(addresses.id, id), eq(addresses.userId, userId)))
+    .returning({ id: addresses.id });
+  if (result.length === 0) {
+    throw new Error("Address not found");
+  }
 }
 
-export async function deleteAddress(id: string) {
-  await db.delete(addresses).where(eq(addresses.id, id));
+export async function deleteAddress(id: string, userId: string) {
+  const result = await db
+    .delete(addresses)
+    .where(and(eq(addresses.id, id), eq(addresses.userId, userId)))
+    .returning({ id: addresses.id });
+  if (result.length === 0) {
+    throw new Error("Address not found");
+  }
 }

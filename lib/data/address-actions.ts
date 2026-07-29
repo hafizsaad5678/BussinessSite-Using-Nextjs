@@ -23,8 +23,7 @@ export async function updateAddressAction(id: string, data: any): Promise<{ erro
   if (!user) return { error: "Not signed in" };
 
   try {
-    // Ideally we should verify the address belongs to user before updating
-    await updateAddress(id, data);
+    await updateAddress(id, user.id, data);
     revalidatePath("/account/addresses");
     return { success: true };
   } catch (err: any) {
@@ -38,7 +37,7 @@ export async function deleteAddressAction(id: string): Promise<{ error?: string;
   if (!user) return { error: "Not signed in" };
 
   try {
-    await deleteAddress(id);
+    await deleteAddress(id, user.id);
     revalidatePath("/account/addresses");
     return { success: true };
   } catch (err: any) {

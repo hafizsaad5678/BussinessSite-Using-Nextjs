@@ -1,9 +1,13 @@
 "use server";
 
 import { updateOrderStatus, updateOrderTracking } from "@/lib/data/orders";
+import { requireAdminAction } from "@/lib/auth/session";
 import { revalidatePath } from "next/cache";
 
 export async function updateOrderStatusAction(orderId: string, status: string) {
+  const authError = await requireAdminAction();
+  if (authError) return authError;
+
   try {
     await updateOrderStatus(orderId, status);
     revalidatePath("/admin/orders");
@@ -15,6 +19,9 @@ export async function updateOrderStatusAction(orderId: string, status: string) {
 }
 
 export async function updateOrderTrackingAction(orderId: string, courier: string | null, tracking: string | null) {
+  const authError = await requireAdminAction();
+  if (authError) return authError;
+
   try {
     await updateOrderTracking(orderId, courier, tracking);
     revalidatePath("/admin/orders");

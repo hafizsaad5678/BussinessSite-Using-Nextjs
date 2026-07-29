@@ -1,12 +1,12 @@
 "use server";
 
 import { toggleReviewApproval, deleteReview } from "@/lib/data/reviews";
-import { getUser } from "@/lib/auth/session";
+import { requireAdminAction } from "@/lib/auth/session";
 import { revalidatePath } from "next/cache";
 
 export async function toggleReviewApprovalAction(id: string, current: boolean) {
-  const user = await getUser();
-  if (user?.role !== "admin") return { error: "Unauthorized" };
+  const authError = await requireAdminAction();
+  if (authError) return authError;
 
   try {
     await toggleReviewApproval(id, current);
@@ -19,8 +19,8 @@ export async function toggleReviewApprovalAction(id: string, current: boolean) {
 }
 
 export async function deleteReviewAction(id: string) {
-  const user = await getUser();
-  if (user?.role !== "admin") return { error: "Unauthorized" };
+  const authError = await requireAdminAction();
+  if (authError) return authError;
 
   try {
     await deleteReview(id);

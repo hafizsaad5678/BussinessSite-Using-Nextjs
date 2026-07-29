@@ -48,3 +48,17 @@ export async function requireAdmin(): Promise<SessionUser> {
   }
   return user;
 }
+
+/**
+ * Shared guard for admin Server Actions. Returns an `{ error }` result when the
+ * caller is not an admin, or `null` when the check passes — callers do
+ * `const authError = await requireAdminAction(); if (authError) return authError;`
+ * so every admin action enforces the same check the same way.
+ */
+export async function requireAdminAction(): Promise<{ error: string } | null> {
+  const user = await getUser();
+  if (!user || user.role !== "admin") {
+    return { error: "Unauthorized" };
+  }
+  return null;
+}

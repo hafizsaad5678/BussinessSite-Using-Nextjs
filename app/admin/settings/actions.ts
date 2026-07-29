@@ -3,8 +3,9 @@
 import { db } from "@/lib/db";
 import { siteSettings } from "@/lib/schema";
 import { eq } from "drizzle-orm";
-import { getUser } from "@/lib/auth/session";
+import { requireAdminAction } from "@/lib/auth/session";
 import { revalidatePath } from "next/cache";
+import { siteSettingsSchema } from "@/lib/validation/admin";
 
 type UpdateSettingsInput = {
   companyName: string;
@@ -24,15 +25,20 @@ type UpdateSettingsInput = {
 };
 
 export async function updateSiteSettingsAction(input: UpdateSettingsInput) {
-  const user = await getUser();
-  if (user?.role !== "admin") return { error: "Unauthorized" };
+  const authError = await requireAdminAction();
+  if (authError) return authError;
+
+  const parsed = siteSettingsSchema.safeParse(input);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid settings" };
+  }
 
   try {
     const existing = await db.select().from(siteSettings).limit(1);
     if (existing.length === 0) {
-      await db.insert(siteSettings).values(input);
+      await db.insert(siteSettings).values(parsed.data);
     } else {
-      await db.update(siteSettings).set(input).where(eq(siteSettings.id, existing[0].id));
+      await db.update(siteSettings).set(parsed.data).where(eq(siteSettings.id, existing[0].id));
     }
     revalidatePath("/admin/settings");
     revalidatePath("/");

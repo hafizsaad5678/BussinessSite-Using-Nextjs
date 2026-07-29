@@ -1,7 +1,7 @@
 "use server";
 
 
-import { getUser } from "@/lib/auth/session";
+import { requireAdminAction } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { cartItems, profiles, orders } from "@/lib/schema";
 import { inArray } from "drizzle-orm";
@@ -16,8 +16,8 @@ export type CartUser = {
 };
 
 export async function getAbandonedCarts(): Promise<CartUser[]> {
-  const user = await getUser();
-  if (user?.role !== "admin") return [];
+  const authError = await requireAdminAction();
+  if (authError) return [];
 
   const cItems = await db.query.cartItems.findMany({
     with: { product: { columns: { pricePkr: true, discountPricePkr: true } } }
@@ -87,8 +87,8 @@ export async function getAbandonedCarts(): Promise<CartUser[]> {
 }
 
 export async function sendCartReminderAction(cart: CartUser) {
-  const user = await getUser();
-  if (user?.role !== "admin") return { error: "Unauthorized" };
+  const authError = await requireAdminAction();
+  if (authError) return authError;
 
   try {
     // Mocking edge function invocation since we moved away from Supabase
