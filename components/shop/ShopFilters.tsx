@@ -2,6 +2,7 @@
  * ShopFilters — sidebar filter panel for the shop page.
  * Extracted from shop.tsx to keep that route file focused on data fetching.
  */
+import { FormField, FormSelect } from "@/components/ui/form-field";
 
 type Category = { id: string; slug: string; name: string };
 
@@ -43,17 +44,13 @@ export function ShopFilters({
  return (
  <div className="surface-card p-5 space-y-5">
  {/* Search */}
- <div>
- <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 block">
- Search
- </label>
- <input
+ <FormField
+ label="Search"
+ htmlFor="shop-search"
  value={q}
  onChange={(e) => onQ(e.target.value)}
  placeholder="Find a geyser..."
- className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
  />
- </div>
 
  {/* Category */}
  <div>
@@ -135,20 +132,16 @@ export function ShopFilters({
  </div>
 
  {/* Sort */}
- <div>
- <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 block">
- Sort by
- </label>
- <select
+ <FormSelect
+ label="Sort by"
+ htmlFor="shop-sort"
  value={sort}
  onChange={(e) => onSort(e.target.value)}
- className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
  >
  <option value="new">Newest</option>
  <option value="price_asc">Price: Low to High</option>
  <option value="price_desc">Price: High to Low</option>
- </select>
- </div>
+ </FormSelect>
  </div>
  );
 }

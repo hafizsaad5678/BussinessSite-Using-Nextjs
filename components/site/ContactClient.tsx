@@ -6,6 +6,7 @@ import { Mail, Phone, MapPin, MessageSquare } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { submitContactMessage } from "@/app/contact/actions";
 import { useSiteSettings as useSettings } from "@/hooks/use-settings";
+import { FormField, FormTextarea } from "@/components/ui/form-field";
 
 export function ContactClient() {
   const [loading, setLoading] = useState(false);
@@ -55,17 +56,7 @@ export function ContactClient() {
               <Field label="Phone" name="phone" />
               <Field label="Subject" name="subject" />
             </div>
-            <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 block">
-                Message
-              </label>
-              <textarea
-                name="message"
-                rows={6}
-                required
-                className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-              />
-            </div>
+            <FormTextarea label="Message" htmlFor="message" name="message" rows={6} required />
             <button
               disabled={loading}
               className="inline-flex items-center gap-2 rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-3 text-sm font-medium disabled:opacity-60"
@@ -128,18 +119,13 @@ function Field({
   required?: boolean;
 }) {
   return (
-    <div>
-      <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 block">
-        {label}
-        {required && <span className="text-copper"> *</span>}
-      </label>
-      <input
-        type={type}
-        name={name}
-        required={required}
-        className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-      />
-    </div>
+    <FormField
+      label={required ? `${label} *` : label}
+      htmlFor={name}
+      type={type}
+      name={name}
+      required={required}
+    />
   );
 }
 function Info({ icon: Icon, title, body }: { icon: any; title: string; body: React.ReactNode }) {

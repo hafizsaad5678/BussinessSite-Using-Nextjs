@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { changePasswordAction } from "@/lib/data/profile-actions";
+import { FormField } from "@/components/ui/form-field";
 
 export function PasswordClient() {
   const [isPending, startTransition] = useTransition();
@@ -43,44 +44,32 @@ export function PasswordClient() {
 
       <div className="surface-card p-6">
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 block">
-              Current password
-            </label>
-            <input
-              type="password"
-              required
-              value={oldPass}
-              onChange={(e) => setOldPass(e.target.value)}
-              className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-            />
-          </div>
+          <FormField
+            label="Current password"
+            htmlFor="old-password"
+            type="password"
+            required
+            value={oldPass}
+            onChange={(e) => setOldPass(e.target.value)}
+          />
 
-          <div>
-            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 block">
-              New password
-            </label>
-            <input
-              type="password"
-              required
-              value={newPass}
-              onChange={(e) => setNewPass(e.target.value)}
-              className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-            />
-          </div>
+          <FormField
+            label="New password"
+            htmlFor="new-password"
+            type="password"
+            required
+            value={newPass}
+            onChange={(e) => setNewPass(e.target.value)}
+          />
 
-          <div>
-            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 block">
-              Confirm new password
-            </label>
-            <input
-              type="password"
-              required
-              value={confirmPass}
-              onChange={(e) => setConfirmPass(e.target.value)}
-              className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-            />
-          </div>
+          <FormField
+            label="Confirm new password"
+            htmlFor="confirm-password"
+            type="password"
+            required
+            value={confirmPass}
+            onChange={(e) => setConfirmPass(e.target.value)}
+          />
 
           <button
             type="submit"

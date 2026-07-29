@@ -3,19 +3,16 @@
 import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ShieldCheck, MapPin } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
-import { formatPKR } from "@/lib/format";
 import { calcShipping, resolveZone, shippingZoneLabel } from "@/lib/shipping";
 import { placeOrder, type AddressFields, type PaymentMethod } from "@/lib/data/checkout";
 import { validateCoupon } from "@/lib/data/cart-actions";
-import { OrderSummaryPanel } from "@/components/site/OrderSummaryPanel";
-import { CouponInput } from "@/components/site/CouponInput";
-import { AddressForm } from "@/components/checkout/AddressForm";
+import { FormField, FormTextarea } from "@/components/ui/form-field";
 import { PaymentMethodSelector, BankTransferInfo, MobileWalletInfo } from "@/components/checkout/PaymentMethodSelector";
+import { ShippingAddressSection, type SavedAddress } from "@/components/checkout/ShippingAddressSection";
+import { CheckoutOrderSummary } from "@/components/checkout/CheckoutOrderSummary";
 import { notifyCartChange } from "@/hooks/use-cart-count";
-
-const inputCls = "w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring";
 
 const EMPTY_ADDRESS: AddressFields = {
   full_name: "",
@@ -40,19 +37,6 @@ type CartRow = {
     stock: number;
     shippingZones: any;
   } | null;
-};
-
-type SavedAddress = {
-  id: string;
-  fullName: string;
-  phone: string;
-  line1: string;
-  line2: string | null;
-  city: string;
-  province: string;
-  postalCode: string | null;
-  country: string;
-  isDefault: boolean;
 };
 
 type Props = {
@@ -144,6 +128,13 @@ export function CheckoutClient({ cartRows, savedAddresses, initialEmail, initial
     });
   }
 
+  const shippingLabel =
+    (!useNew || shippingCalculated) && shipping === 0
+      ? `Free · ${shippingZoneLabel(zone)}`
+      : useNew && !shippingCalculated
+      ? "Enter address to calculate"
+      : undefined;
+
   return (
     <section className="container-page py-10 md:py-14">
       <Link
@@ -157,95 +148,28 @@ export function CheckoutClient({ cartRows, savedAddresses, initialEmail, initial
       <div className="grid lg:grid-cols-[1fr_400px] gap-8">
         {/* Left: forms */}
         <div className="space-y-6">
-          {/* Contact */}
           <div className="surface-card p-6 space-y-4">
             <h2 className="text-display text-xl">Contact</h2>
-            <label className="block">
-              <div className="text-xs font-medium text-muted-foreground mb-1.5">Email</div>
-              <input
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className={inputCls}
-              />
-            </label>
+            <FormField label="Email" htmlFor="checkout-email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
 
-          {/* Shipping address */}
-          <div className="surface-card p-6 space-y-4">
-            <h2 className="text-display text-xl">Shipping address</h2>
-            {savedAddresses.length > 0 && (
-              <div className="space-y-2">
-                {savedAddresses.map((a) => (
-                  <label
-                    key={a.id}
-                    className={[
-                      "flex items-start gap-3 p-3 rounded-md border cursor-pointer",
-                      !useNew && selectedAddrId === a.id
-                        ? "border-copper bg-copper/5"
-                        : "border-border",
-                    ].join(" ")}
-                  >
-                    <input
-                      type="radio"
-                      checked={!useNew && selectedAddrId === a.id}
-                      onChange={() => {
-                        setUseNew(false);
-                        setSelectedAddrId(a.id);
-                      }}
-                      className="mt-1"
-                    />
-                    <div className="text-sm">
-                      <div className="font-medium">
-                        {a.fullName}{" "}
-                        <span className="text-muted-foreground font-normal">· {a.phone}</span>
-                      </div>
-                      <div className="text-muted-foreground">
-                        {a.line1}
-                        {a.line2 ? `, ${a.line2}` : ""}, {a.city}, {a.province}{" "}
-                        {a.postalCode ?? ""}, {a.country}
-                      </div>
-                    </div>
-                  </label>
-                ))}
-                <label
-                  className={[
-                    "flex items-center gap-3 p-3 rounded-md border cursor-pointer",
-                    useNew ? "border-copper bg-copper/5" : "border-border",
-                  ].join(" ")}
-                >
-                  <input type="radio" checked={useNew} onChange={() => setUseNew(true)} />
-                  <span className="text-sm">Use a different address</span>
-                </label>
-              </div>
-            )}
-            {useNew && (
-              <AddressForm
-                value={newAddr}
-                onChange={(v) => {
-                  setNewAddr(v);
-                  if (shippingCalculated) setShippingCalculated(false);
-                }}
-              />
-            )}
-            {useNew && (
-              <button
-                type="button"
-                onClick={handleCalculateShipping}
-                className="inline-flex items-center gap-2 rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-4 py-2 text-sm font-medium"
-              >
-                <MapPin className="h-4 w-4" />
-                {shippingCalculated ? "Recalculate shipping" : "Calculate shipping"}
-              </button>
-            )}
-            {useNew && shippingCalculated && (
-              <p className="text-xs text-success">
-                ✓ Shipping calculated for {committedAddr?.city}, {committedAddr?.province} —{" "}
-                {shipping === 0 ? "Free" : formatPKR(shipping)}
-              </p>
-            )}
-          </div>
+          <ShippingAddressSection
+            savedAddresses={savedAddresses}
+            useNew={useNew}
+            onUseNewChange={setUseNew}
+            selectedAddrId={selectedAddrId}
+            onSelectedAddrIdChange={setSelectedAddrId}
+            newAddr={newAddr}
+            onNewAddrChange={(v) => {
+              setNewAddr(v);
+              if (shippingCalculated) setShippingCalculated(false);
+            }}
+            shippingCalculated={shippingCalculated}
+            onCalculateShipping={handleCalculateShipping}
+            committedAddr={committedAddr}
+            shipping={shipping}
+          />
 
-          {/* Payment method */}
           <div className="surface-card p-6 space-y-4">
             <h2 className="text-display text-xl">Payment method</h2>
             <PaymentMethodSelector selected={paymentMethod} onChange={(m) => setPaymentMethod(m)} siteSettings={siteSettings} />
@@ -255,80 +179,33 @@ export function CheckoutClient({ cartRows, savedAddresses, initialEmail, initial
             )}
           </div>
 
-          {/* Order notes */}
           <div className="surface-card p-6">
-            <label className="block">
-              <div className="text-xs font-medium text-muted-foreground mb-1.5">
-                Order notes (optional)
-              </div>
-              <textarea
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                rows={3}
-                placeholder="Delivery instructions, installation notes…"
-                className={inputCls}
-              />
-            </label>
+            <FormTextarea
+              label="Order notes (optional)"
+              htmlFor="checkout-notes"
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              rows={3}
+              placeholder="Delivery instructions, installation notes…"
+            />
           </div>
         </div>
 
-        {/* Right: order summary */}
-        <aside className="surface-card p-6 h-fit space-y-4 lg:sticky lg:top-20">
-          <h2 className="text-display text-xl">Your order</h2>
-
-          {/* Items list */}
-          <ul className="space-y-3 text-sm">
-            {cartRows.map((r) => (
-              <li key={r.id} className="flex justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="truncate font-medium">{r.product?.name}</div>
-                  <div className="text-xs text-muted-foreground">Qty {r.quantity}</div>
-                </div>
-                <div className="whitespace-nowrap">
-                  {formatPKR(
-                    Number(r.product?.discountPricePkr ?? r.product?.pricePkr ?? 0) * r.quantity,
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <div className="border-t border-border pt-4">
-            <CouponInput
-              subtotal={subtotal}
-              initialCode={initialCoupon}
-              onApplied={(amt, code) => {
-                setDiscount(amt);
-                setCouponCode(code);
-              }}
-            />
-          </div>
-
-          <OrderSummaryPanel
-            subtotal={subtotal}
-            discount={discount}
-            shipping={shipping}
-            total={total}
-            shippingLabel={
-              (!useNew || shippingCalculated) && shipping === 0
-                ? `Free · ${shippingZoneLabel(zone)}`
-                : useNew && !shippingCalculated
-                ? "Enter address to calculate"
-                : undefined
-            }
-          />
-
-          <button
-            onClick={handlePlaceOrder}
-            disabled={placing}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-copper px-5 py-3 text-sm font-semibold text-copper-foreground disabled:opacity-50 hover:bg-copper/90 transition-colors"
-          >
-            {placing ? "Placing order…" : `Place order · ${formatPKR(total)}`}
-          </button>
-          <p className="text-[11px] text-muted-foreground text-center inline-flex items-center justify-center gap-1.5 w-full">
-            <ShieldCheck className="h-3.5 w-3.5" /> Secure checkout · COD available nationwide
-          </p>
-        </aside>
+        <CheckoutOrderSummary
+          cartRows={cartRows}
+          subtotal={subtotal}
+          discount={discount}
+          shipping={shipping}
+          total={total}
+          shippingLabel={shippingLabel}
+          initialCoupon={initialCoupon}
+          onCouponApplied={(amt, code) => {
+            setDiscount(amt);
+            setCouponCode(code);
+          }}
+          onPlaceOrder={handlePlaceOrder}
+          placing={placing}
+        />
       </div>
     </section>
   );

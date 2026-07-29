@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Star } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { submitReviewAction } from "@/app/write-review/actions";
+import { FormField, FormSelect, FormTextarea } from "@/components/ui/form-field";
 
 export function WriteReviewClient({
   products,
@@ -88,45 +89,40 @@ export function WriteReviewClient({
             </div>
           </div>
 
-          <label className="block">
-            <span className="block text-sm font-medium mb-1.5">Product</span>
-            <select
-              required
-              className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-              value={form.product_id}
-              onChange={(e) => setForm({ ...form, product_id: e.target.value })}
-            >
-              {products.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
-            </select>
-          </label>
+          <FormSelect
+            label="Product"
+            htmlFor="product_id"
+            required
+            value={form.product_id}
+            onChange={(e) => setForm({ ...form, product_id: e.target.value })}
+          >
+            {products.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </FormSelect>
 
-          <label className="block">
-            <span className="block text-sm font-medium mb-1.5">Your Name</span>
-            <input
-              type="text"
-              required
-              placeholder="e.g. Bilal R."
-              className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-              value={form.customer_name}
-              onChange={(e) => setForm({ ...form, customer_name: e.target.value })}
-            />
-          </label>
+          <FormField
+            label="Your Name"
+            htmlFor="customer_name"
+            type="text"
+            required
+            placeholder="e.g. Bilal R."
+            value={form.customer_name}
+            onChange={(e) => setForm({ ...form, customer_name: e.target.value })}
+          />
 
-          <label className="block">
-            <span className="block text-sm font-medium mb-1.5">Your Review</span>
-            <textarea
-              required
-              rows={4}
-              placeholder="How was the product? How was the installation and service?"
-              className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm resize-none"
-              value={form.comment}
-              onChange={(e) => setForm({ ...form, comment: e.target.value })}
-            />
-          </label>
+          <FormTextarea
+            label="Your Review"
+            htmlFor="comment"
+            required
+            rows={4}
+            placeholder="How was the product? How was the installation and service?"
+            className="resize-none"
+            value={form.comment}
+            onChange={(e) => setForm({ ...form, comment: e.target.value })}
+          />
 
           <button
             disabled={loading}

@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { updateProfileAction } from "@/lib/data/profile-actions";
+import { FormField } from "@/components/ui/form-field";
 
 type Props = {
   email: string;
@@ -54,47 +55,35 @@ export function ProfileClient({ email, initialFullName, initialPhone }: Props) {
       </p>
       
       <form onSubmit={save} className="space-y-4">
-        <div>
-          <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 block">
-            Full name
-          </label>
-          <input
-            name="full_name"
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-          />
-        </div>
+        <FormField
+          label="Full name"
+          htmlFor="full_name"
+          name="full_name"
+          value={fullName}
+          onChange={(e) => setFullName(e.target.value)}
+        />
 
-        {/* Phone — controlled, digits only */}
         <div>
-          <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 block">
-            Phone
-          </label>
-          <input
+          <FormField
+            label="Phone"
+            htmlFor="phone"
             name="phone"
             value={phone}
             onChange={(e) => handlePhone(e.target.value)}
             placeholder="03001234567 (9–11 digits)"
             inputMode="numeric"
-            className={`w-full rounded-md border px-3 py-2.5 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-ring ${
-              phoneErr ? "border-destructive focus:ring-destructive" : "border-input"
-            }`}
+            error={phoneErr ?? undefined}
           />
-          {phoneErr && <p className="text-xs text-destructive mt-1">{phoneErr}</p>}
           <p className="text-[10px] text-muted-foreground mt-1">Digits only, e.g. 03001234567</p>
         </div>
 
-        <div>
-          <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 block">
-            Email
-          </label>
-          <input
-            value={email}
-            readOnly
-            className="w-full rounded-md border border-input bg-secondary/50 px-3 py-2.5 text-sm text-muted-foreground"
-          />
-        </div>
+        <FormField
+          label="Email"
+          htmlFor="email"
+          value={email}
+          readOnly
+          className="bg-secondary/50 text-muted-foreground"
+        />
         
         <button
           type="submit"

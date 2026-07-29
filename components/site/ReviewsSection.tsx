@@ -8,6 +8,7 @@ import { useState, useTransition } from "react";
 import { Star } from "lucide-react";
 import { toast } from "sonner";
 import { submitReview } from "@/lib/data/reviews-actions";
+import { FormField, FormTextarea } from "@/components/ui/form-field";
 
 type Review = {
   rating: number;
@@ -98,18 +99,18 @@ export function ReviewsSection({ productId, productSlug, reviews, signedIn }: Pr
           ))}
         </div>
 
-        <input
+        <FormField
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Title (optional)"
-          className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-ring"
+          className="mb-2"
         />
-        <textarea
+        <FormTextarea
           value={body}
           onChange={(e) => setBody(e.target.value)}
           placeholder="Share your experience with this product…"
           rows={3}
-          className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm mb-3 focus:outline-none focus:ring-2 focus:ring-ring"
+          className="mb-3"
         />
         <button
           onClick={submit}

@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { validateCoupon } from "@/lib/data/cart-actions";
 import { toast } from "sonner";
+import { FormField } from "@/components/ui/form-field";
 
 type Props = {
   subtotal: number;
@@ -33,12 +34,12 @@ export function CouponInput({ subtotal, initialCode = "", onApplied }: Props) {
 
   return (
     <div className="flex gap-2">
-      <input
+      <FormField
         value={coupon}
         onChange={(e) => setCoupon(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && handleApply()}
         placeholder="Coupon code"
-        className="flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+        className="flex-1"
       />
       <button
         onClick={handleApply}

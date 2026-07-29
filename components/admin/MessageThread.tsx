@@ -8,6 +8,7 @@ import { useState, useTransition } from "react";
 import { Reply, Send, MailOpen, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { markMessageRead, saveReply } from "@/app/admin/messages/actions";
+import { FormTextarea } from "@/components/ui/form-field";
 
 type ReplyEntry = { text: string; date: string };
 
@@ -142,13 +143,13 @@ export function MessageThread({ message: m, onUpdated }: Props) {
           <div className="text-xs font-medium text-muted-foreground">
             Replying to <span className="text-foreground">{m.email}</span>
           </div>
-          <textarea
+          <FormTextarea
             value={replyText}
             onChange={(e) => setReplyText(e.target.value)}
             rows={4}
             placeholder="Write your reply..."
             autoFocus
-            className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring resize-none"
+            className="resize-none"
           />
           <div className="flex items-center justify-between gap-3">
             <button

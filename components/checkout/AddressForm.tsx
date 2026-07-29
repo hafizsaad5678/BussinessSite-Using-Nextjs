@@ -5,6 +5,8 @@
  * Adapted from geyser/src/components/checkout/AddressForm.tsx
  */
 
+import { FormField } from "@/components/ui/form-field";
+
 export type AddressFields = {
   full_name: string;
   phone: string;
@@ -15,12 +17,6 @@ export type AddressFields = {
   postal_code: string;
   country: string;
 };
-
-const inputCls =
-  "w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring";
-const inputErrCls =
-  "w-full rounded-md border border-destructive bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-destructive";
-const errMsg = "text-xs text-destructive mt-1";
 
 type Props = {
   value: AddressFields;
@@ -59,65 +55,55 @@ export function AddressForm({ value, onChange }: Props) {
 
   return (
     <div className="grid sm:grid-cols-2 gap-3">
-      <input
+      <FormField
         placeholder="Full name *"
         value={value.full_name}
         onChange={(e) => set("full_name", e.target.value)}
-        className={inputCls}
       />
 
-      <div>
-        <input
-          placeholder="Phone * (9–11 digits)"
-          value={value.phone}
-          onChange={(e) => handlePhone(e.target.value)}
-          className={phoneErr ? inputErrCls : inputCls}
-          inputMode="numeric"
-        />
-        {phoneErr && <p className={errMsg}>{phoneErr}</p>}
-      </div>
+      <FormField
+        placeholder="Phone * (9–11 digits)"
+        value={value.phone}
+        onChange={(e) => handlePhone(e.target.value)}
+        inputMode="numeric"
+        error={phoneErr ?? undefined}
+      />
 
-      <input
+      <FormField
         placeholder="Address line 1 *"
         value={value.line1}
         onChange={(e) => set("line1", e.target.value)}
-        className={inputCls + " sm:col-span-2"}
+        className="sm:col-span-2"
       />
-      <input
+      <FormField
         placeholder="Address line 2 (optional)"
         value={value.line2}
         onChange={(e) => set("line2", e.target.value)}
-        className={inputCls + " sm:col-span-2"}
+        className="sm:col-span-2"
       />
-      <input
+      <FormField
         placeholder="City *"
         value={value.city}
         onChange={(e) => set("city", e.target.value)}
-        className={inputCls}
       />
-      <input
+      <FormField
         placeholder="Province *"
         value={value.province}
         onChange={(e) => set("province", e.target.value)}
-        className={inputCls}
       />
 
-      <div>
-        <input
-          placeholder="Postal code (4–6 digits)"
-          value={value.postal_code}
-          onChange={(e) => handlePostal(e.target.value)}
-          className={postalErr ? inputErrCls : inputCls}
-          inputMode="numeric"
-        />
-        {postalErr && <p className={errMsg}>{postalErr}</p>}
-      </div>
+      <FormField
+        placeholder="Postal code (4–6 digits)"
+        value={value.postal_code}
+        onChange={(e) => handlePostal(e.target.value)}
+        inputMode="numeric"
+        error={postalErr ?? undefined}
+      />
 
-      <input
+      <FormField
         placeholder="Country"
         value={value.country}
         onChange={(e) => set("country", e.target.value)}
-        className={inputCls}
       />
     </div>
   );
