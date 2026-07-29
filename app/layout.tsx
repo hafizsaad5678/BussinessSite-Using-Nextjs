@@ -5,10 +5,27 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { Toaster } from "@/components/ui/sonner";
 import { SettingsProvider } from "@/components/site/SettingsProvider";
 import { getSiteSettings } from "@/lib/settings";
+import { BRAND } from "@/lib/config";
+
+const title = `${BRAND.name} Premium Geysers for Pakistan`;
+const description = `Electric, gas, instant and solar geysers from ${BRAND.name}. Engineered for Pakistani homes, backed by warranty and nationwide service.`;
+const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
-  title: "Asif Brothers Premium Geysers for Pakistan",
-  description: "Electric, gas, instant and solar geysers from Asif Brothers. Engineered for Pakistani homes, backed by warranty and nationwide service.",
+  metadataBase: new URL(appUrl),
+  title: { default: title, template: `%s — ${BRAND.name}` },
+  description,
+  openGraph: {
+    title,
+    description,
+    siteName: BRAND.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export default async function RootLayout({
