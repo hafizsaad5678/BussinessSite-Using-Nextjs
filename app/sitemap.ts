@@ -45,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const categoryEntries: MetadataRoute.Sitemap = categoryRows.map((c) => ({
-    url: `${appUrl}/category/${c.slug}`,
+    url: `${appUrl}/shop?category=${c.slug}`,
     changeFrequency: "weekly",
     priority: 0.7,
   }));

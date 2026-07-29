@@ -4,6 +4,7 @@ import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { resetPasswordWithToken } from "@/lib/auth/actions";
+import { FormField } from "@/components/ui/form-field";
 
 function ResetPasswordForm() {
   const router = useRouter();
@@ -53,20 +54,15 @@ function ResetPasswordForm() {
       </p>
 
       <form onSubmit={submit} className="surface-card p-6 space-y-4">
-        <div>
-          <label htmlFor="password" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 block">
-            New password
-          </label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            minLength={8}
-            required
-            aria-required="true"
-            className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm"
-          />
-        </div>
+        <FormField
+          label="New password"
+          htmlFor="password"
+          name="password"
+          type="password"
+          minLength={8}
+          required
+          aria-required="true"
+        />
         <button
           disabled={loading}
           className="w-full rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-3 text-sm font-medium disabled:opacity-60"
