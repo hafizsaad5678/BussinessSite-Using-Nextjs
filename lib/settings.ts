@@ -1,16 +1,17 @@
 import { db } from "@/lib/db";
+import { BRAND } from "@/lib/config";
 
 export async function getSiteSettings() {
   const settings = await db.query.siteSettings.findFirst();
-  
+
   if (!settings) {
     return {
-      companyName: "Gyzer",
-      phone: "",
-      tagline: "",
-      whatsapp: "",
-      email: "",
-      address: "",
+      companyName: BRAND.name,
+      phone: BRAND.phone,
+      tagline: BRAND.tagline,
+      whatsapp: BRAND.whatsapp,
+      email: BRAND.email,
+      address: BRAND.address,
       mapUrl: "",
     };
   }

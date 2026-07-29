@@ -1,4 +1,5 @@
 import imageCompression from "browser-image-compression";
+import { PRODUCT_IMAGE_UPLOAD } from "./config";
 
 /**
  * Compresses and converts an image to a standardized format (WebP).
@@ -10,11 +11,11 @@ import imageCompression from "browser-image-compression";
  */
 export async function optimizeImage(file: File): Promise<File> {
   const options = {
-    maxSizeMB: 0.5,           // Maximum file size (500 KB)
-    maxWidthOrHeight: 1200,   // Maximum width/height to avoid giant resolutions
+    maxSizeMB: PRODUCT_IMAGE_UPLOAD.maxSizeMB,
+    maxWidthOrHeight: PRODUCT_IMAGE_UPLOAD.maxWidthOrHeight,
     useWebWorker: true,       // Use multithreading for faster compression
-    fileType: "image/webp",   // Always convert to WebP for best compression
-    initialQuality: 0.85,     // 85% quality looks identical but saves a ton of space
+    fileType: PRODUCT_IMAGE_UPLOAD.outputType,
+    initialQuality: PRODUCT_IMAGE_UPLOAD.initialQuality,
   };
 
   try {

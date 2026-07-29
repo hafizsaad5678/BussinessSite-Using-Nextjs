@@ -185,18 +185,22 @@ export const wishlistItems = pgTable(
 
 // ─── Coupons ──────────────────────────────────────────────────────────────────
 
-export const coupons = pgTable("coupons", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  code: text("code").notNull().unique(),
-  discountPercent: integer("discount_percent"),
-  discountAmountPkr: numeric("discount_amount_pkr", { precision: 12, scale: 2 }),
-  minOrderPkr: numeric("min_order_pkr", { precision: 12, scale: 2 }).default("0"),
-  expiresAt: timestamp("expires_at", { withTimezone: true }),
-  isActive: boolean("is_active").notNull().default(true),
-  usageLimit: integer("usage_limit"),
-  timesUsed: integer("times_used").notNull().default(0),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-});
+export const coupons = pgTable(
+  "coupons",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    code: text("code").notNull().unique(),
+    discountPercent: integer("discount_percent"),
+    discountAmountPkr: numeric("discount_amount_pkr", { precision: 12, scale: 2 }),
+    minOrderPkr: numeric("min_order_pkr", { precision: 12, scale: 2 }).default("0"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }),
+    isActive: boolean("is_active").notNull().default(true),
+    usageLimit: integer("usage_limit"),
+    timesUsed: integer("times_used").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [check("coupons_discount_percent_range", sql`${t.discountPercent} is null or ${t.discountPercent} between 0 and 100`)],
+);
 
 // ─── Orders ───────────────────────────────────────────────────────────────────
 
@@ -254,7 +258,10 @@ export const reviews = pgTable(
     isApproved: boolean("is_approved").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [unique().on(t.productId, t.userId)],
+  (t) => [
+    unique().on(t.productId, t.userId),
+    check("reviews_rating_range", sql`${t.rating} between 1 and 5`),
+  ],
 );
 
 // ─── Contact Messages ─────────────────────────────────────────────────────────
@@ -278,6 +285,22 @@ export const contactMessages = pgTable("contact_messages", {
 export const newsletterSubscribers = pgTable("newsletter_subscribers", {
   id: uuid("id").primaryKey().defaultRandom(),
   email: text("email").notNull().unique(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+// ─── Password Reset Tokens ────────────────────────────────────────────────────
+// Single-use, expiring tokens for the "forgot password" flow. Only a hash of
+// the token is stored — the raw token is emailed to the user and never
+// persisted — so a database leak alone cannot be used to reset accounts.
+
+export const passwordResetTokens = pgTable("password_reset_tokens", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  tokenHash: text("token_hash").notNull().unique(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  usedAt: timestamp("used_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -391,3 +414,4 @@ export type Review = typeof reviews.$inferSelect;
 export type NewReview = typeof reviews.$inferInsert;
 export type ContactMessage = typeof contactMessages.$inferSelect;
 export type SiteSettings = typeof siteSettings.$inferSelect;
+export type PasswordResetToken = typeof passwordResetTokens.$inferSelect;

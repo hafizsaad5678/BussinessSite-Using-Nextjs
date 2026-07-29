@@ -1,5 +1,7 @@
+import { COMPARE_LIST } from "./config";
+
 const KEY = "compare_products";
-const MAX = 3;
+const MAX = COMPARE_LIST.maxItems;
 
 export type CompareItem = {
   id: string;

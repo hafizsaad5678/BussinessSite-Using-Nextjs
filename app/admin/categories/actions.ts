@@ -49,27 +49,33 @@ export async function saveCategoryAction(input: SaveCategoryInput) {
   const authError = await requireAdminAction();
   if (authError) return authError;
 
+  const parsed = saveCategorySchema.safeParse(input);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid category data" };
+  }
+  const data = parsed.data;
+
   try {
-    if (input.id) {
+    if (data.id) {
       await db
         .update(categories)
         .set({
-          name: input.name,
-          slug: input.slug,
-          description: input.description,
-          sortOrder: input.sortOrder,
-          isActive: input.isActive,
-          imageUrl: input.imageUrl,
+          name: data.name,
+          slug: data.slug,
+          description: data.description,
+          sortOrder: data.sortOrder,
+          isActive: data.isActive,
+          imageUrl: data.imageUrl,
         })
-        .where(eq(categories.id, input.id));
+        .where(eq(categories.id, data.id));
     } else {
       await db.insert(categories).values({
-        name: input.name,
-        slug: input.slug,
-        description: input.description,
-        sortOrder: input.sortOrder,
-        isActive: input.isActive,
-        imageUrl: input.imageUrl,
+        name: data.name,
+        slug: data.slug,
+        description: data.description,
+        sortOrder: data.sortOrder,
+        isActive: data.isActive,
+        imageUrl: data.imageUrl,
       });
     }
     revalidatePath("/admin/categories");

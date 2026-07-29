@@ -1,0 +1,2 @@
+ALTER TABLE "coupons" ADD CONSTRAINT "coupons_discount_percent_range" CHECK ("coupons"."discount_percent" is null or "coupons"."discount_percent" between 0 and 100);--> statement-breakpoint
+ALTER TABLE "reviews" ADD CONSTRAINT "reviews_rating_range" CHECK ("reviews"."rating" between 1 and 5);

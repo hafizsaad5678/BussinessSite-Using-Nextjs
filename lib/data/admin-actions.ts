@@ -3,7 +3,8 @@
 import { db } from "@/lib/db";
 import { products } from "@/lib/schema";
 import { eq } from "drizzle-orm";
-import { getUser } from "@/lib/auth/session";
+import { requireAdminAction } from "@/lib/auth/session";
+import { saveProductSchema } from "@/lib/validation/admin";
 import type { ShippingZones } from "@/lib/shipping";
 
 type SaveProductInput = {
@@ -30,57 +31,63 @@ type SaveProductInput = {
 };
 
 export async function saveProduct(input: SaveProductInput) {
-  const user = await getUser();
-  if (!user || user.role !== "admin") return { error: "Unauthorized" };
+  const authError = await requireAdminAction();
+  if (authError) return authError;
+
+  const parsed = saveProductSchema.safeParse(input);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid product data" };
+  }
+  const data = parsed.data;
 
   try {
-    if (input.id) {
+    if (data.id) {
       await db
         .update(products)
         .set({
-          name: input.name,
-          slug: input.slug,
-          sku: input.sku,
-          brand: input.brand,
-          categoryId: input.categoryId,
-          shortDescription: input.shortDescription,
-          description: input.description,
-          pricePkr: input.pricePkr,
-          discountPricePkr: input.discountPricePkr,
-          stock: input.stock,
-          lowStockThreshold: input.lowStockThreshold,
-          capacityLiters: input.capacityLiters,
-          warrantyMonths: input.warrantyMonths,
-          energyRating: input.energyRating,
-          coverImageUrl: input.coverImageUrl,
-          isActive: input.isActive,
-          isFeatured: input.isFeatured,
-          specifications: input.specifications,
-          shippingZones: input.shippingZones,
+          name: data.name,
+          slug: data.slug,
+          sku: data.sku,
+          brand: data.brand ?? null,
+          categoryId: data.categoryId ?? null,
+          shortDescription: data.shortDescription ?? null,
+          description: data.description ?? null,
+          pricePkr: String(data.pricePkr),
+          discountPricePkr: data.discountPricePkr != null ? String(data.discountPricePkr) : null,
+          stock: data.stock,
+          lowStockThreshold: data.lowStockThreshold,
+          capacityLiters: data.capacityLiters ?? null,
+          warrantyMonths: data.warrantyMonths ?? null,
+          energyRating: data.energyRating ?? null,
+          coverImageUrl: data.coverImageUrl ?? null,
+          isActive: data.isActive,
+          isFeatured: data.isFeatured,
+          specifications: data.specifications,
+          shippingZones: data.shippingZones,
           updatedAt: new Date(),
         })
-        .where(eq(products.id, input.id));
+        .where(eq(products.id, data.id));
     } else {
       await db.insert(products).values({
-        name: input.name,
-        slug: input.slug,
-        sku: input.sku,
-        brand: input.brand,
-        categoryId: input.categoryId,
-        shortDescription: input.shortDescription,
-        description: input.description,
-        pricePkr: input.pricePkr,
-        discountPricePkr: input.discountPricePkr,
-        stock: input.stock,
-        lowStockThreshold: input.lowStockThreshold,
-        capacityLiters: input.capacityLiters,
-        warrantyMonths: input.warrantyMonths,
-        energyRating: input.energyRating,
-        coverImageUrl: input.coverImageUrl,
-        isActive: input.isActive,
-        isFeatured: input.isFeatured,
-        specifications: input.specifications,
-        shippingZones: input.shippingZones,
+        name: data.name,
+        slug: data.slug,
+        sku: data.sku,
+        brand: data.brand ?? null,
+        categoryId: data.categoryId ?? null,
+        shortDescription: data.shortDescription ?? null,
+        description: data.description ?? null,
+        pricePkr: String(data.pricePkr),
+        discountPricePkr: data.discountPricePkr != null ? String(data.discountPricePkr) : null,
+        stock: data.stock,
+        lowStockThreshold: data.lowStockThreshold,
+        capacityLiters: data.capacityLiters ?? null,
+        warrantyMonths: data.warrantyMonths ?? null,
+        energyRating: data.energyRating ?? null,
+        coverImageUrl: data.coverImageUrl ?? null,
+        isActive: data.isActive,
+        isFeatured: data.isFeatured,
+        specifications: data.specifications,
+        shippingZones: data.shippingZones,
       });
     }
     return { ok: true };

@@ -1,11 +1,13 @@
 /**
- * Shipping cost calculation — copied verbatim from geyser/src/lib/shipping.ts
- * and adapted for Next.js (no external imports).
+ * Shipping cost calculation. Origin location and rate tiers live in
+ * lib/config.ts (COMPANY_LOCATION / SHIPPING_RATES) so they're defined once.
  */
 
-export const COMPANY_CITY     = "gujranwala";
-export const COMPANY_PROVINCE = "punjab";
-export const COMPANY_COUNTRY  = "pakistan";
+import { COMPANY_LOCATION, SHIPPING_RATES } from "./config";
+
+export const COMPANY_CITY     = COMPANY_LOCATION.city;
+export const COMPANY_PROVINCE = COMPANY_LOCATION.province;
+export const COMPANY_COUNTRY  = COMPANY_LOCATION.country;
 
 export type ShippingZones = {
   city?:          number | null;
@@ -74,8 +76,8 @@ export function calcShipping(
   }
 
   if (zone === "city") return 0;
-  if (subtotal > 20_000) return 800;
-  return 1_200;
+  if (subtotal > SHIPPING_RATES.freeShippingThresholdPkr) return SHIPPING_RATES.discountedFeePkr;
+  return SHIPPING_RATES.standardFeePkr;
 }
 
 export function shippingZoneLabel(zone: "city" | "province" | "country" | "international"): string {
