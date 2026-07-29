@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Plus, Pencil, ExternalLink, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/site/ConfirmDialog";
-import { inputCls } from "@/lib/styles";
+import { FormField, FormTextarea } from "@/components/ui/form-field";
 import { toggleCategoryActive, deleteCategoryAction, saveCategoryAction } from "@/app/admin/categories/actions";
 import { useRouter } from "next/navigation";
 import { optimizeImage } from "@/lib/compress-image";
@@ -229,31 +229,25 @@ function CategoryEditor({
         </div>
 
         <div className="space-y-4">
-          <Field label="Name *">
-            <input
-              value={form.name}
-              onChange={(e) => set("name", e.target.value)}
-              className={inputCls}
-              placeholder="e.g. Solar Geysers"
-            />
-          </Field>
-          <Field label="URL Slug">
-            <input
-              value={form.slug}
-              onChange={(e) => set("slug", e.target.value)}
-              placeholder={slugify(form.name)}
-              className={inputCls}
-            />
-          </Field>
-          <Field label="Description">
-            <textarea
-              value={form.description}
-              onChange={(e) => set("description", e.target.value)}
-              rows={3}
-              className={inputCls}
-              placeholder="Short description of this category..."
-            />
-          </Field>
+          <FormField
+            label="Name *"
+            value={form.name}
+            onChange={(e) => set("name", e.target.value)}
+            placeholder="e.g. Solar Geysers"
+          />
+          <FormField
+            label="URL Slug"
+            value={form.slug}
+            onChange={(e) => set("slug", e.target.value)}
+            placeholder={slugify(form.name)}
+          />
+          <FormTextarea
+            label="Description"
+            value={form.description}
+            onChange={(e) => set("description", e.target.value)}
+            rows={3}
+            placeholder="Short description of this category..."
+          />
           <Field label="Category Image">
             {form.image_url ? (
               <div className="relative aspect-video bg-steel/30 rounded-md overflow-hidden flex items-center justify-center border border-border">
@@ -282,14 +276,12 @@ function CategoryEditor({
             )}
           </Field>
           <div className="grid grid-cols-2 gap-4">
-            <Field label="Sort Order">
-              <input
-                type="number"
-                value={form.sort_order}
-                onChange={(e) => set("sort_order", e.target.value as any)}
-                className={inputCls}
-              />
-            </Field>
+            <FormField
+              label="Sort Order"
+              type="number"
+              value={form.sort_order}
+              onChange={(e) => set("sort_order", e.target.value as any)}
+            />
             <div className="flex items-center gap-2 mt-7">
               <input
                 type="checkbox"

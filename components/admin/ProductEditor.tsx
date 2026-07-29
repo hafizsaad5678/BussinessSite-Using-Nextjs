@@ -7,7 +7,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { Upload, X, Truck } from "lucide-react";
 import { toast } from "sonner";
-import { inputCls } from "@/lib/styles";
+import { FormField, FormSelect, FormTextarea } from "@/components/ui/form-field";
 import type { ShippingZones } from "@/lib/shipping";
 import { saveProduct } from "@/lib/data/admin-actions";
 import { optimizeImage } from "@/lib/compress-image";
@@ -167,47 +167,23 @@ export function ProductEditor({ initial, categories, onClose, onSaved }: Props) 
 
         {/* Basic fields */}
         <div className="grid md:grid-cols-2 gap-4">
-          <Field label="Name *">
-            <input value={form.name} onChange={(e) => set("name", e.target.value)} className={inputCls} />
-          </Field>
-          <Field label="Slug">
-            <input value={form.slug} onChange={(e) => set("slug", e.target.value)} placeholder={slugify(form.name)} className={inputCls} />
-          </Field>
-          <Field label="SKU *">
-            <input value={form.sku} onChange={(e) => set("sku", e.target.value)} className={inputCls} />
-          </Field>
-          <Field label="Brand">
-            <input value={form.brand} onChange={(e) => set("brand", e.target.value)} className={inputCls} />
-          </Field>
-          <Field label="Category">
-            <select value={form.category_id} onChange={(e) => set("category_id", e.target.value)} className={inputCls}>
-              <option value="">— none —</option>
-              {categories.map((c) => (
-                <option key={c.id} value={c.id}>{c.name}</option>
-              ))}
-            </select>
-          </Field>
-          <Field label="Energy rating">
-            <input value={form.energy_rating} onChange={(e) => set("energy_rating", e.target.value)} placeholder="A+" className={inputCls} />
-          </Field>
-          <Field label="Price (PKR) *">
-            <input type="number" value={form.price_pkr} onChange={(e) => set("price_pkr", e.target.value as any)} className={inputCls} />
-          </Field>
-          <Field label="Discounted price (PKR)">
-            <input type="number" value={form.discount_price_pkr} onChange={(e) => set("discount_price_pkr", e.target.value as any)} className={inputCls} />
-          </Field>
-          <Field label="Stock">
-            <input type="number" value={form.stock} onChange={(e) => set("stock", e.target.value as any)} className={inputCls} />
-          </Field>
-          <Field label="Low-stock threshold">
-            <input type="number" value={form.low_stock_threshold} onChange={(e) => set("low_stock_threshold", e.target.value as any)} className={inputCls} />
-          </Field>
-          <Field label="Capacity (L)">
-            <input type="number" value={form.capacity_liters} onChange={(e) => set("capacity_liters", e.target.value as any)} className={inputCls} />
-          </Field>
-          <Field label="Warranty (months)">
-            <input type="number" value={form.warranty_months} onChange={(e) => set("warranty_months", e.target.value as any)} className={inputCls} />
-          </Field>
+          <FormField label="Name *" value={form.name} onChange={(e) => set("name", e.target.value)} />
+          <FormField label="Slug" value={form.slug} onChange={(e) => set("slug", e.target.value)} placeholder={slugify(form.name)} />
+          <FormField label="SKU *" value={form.sku} onChange={(e) => set("sku", e.target.value)} />
+          <FormField label="Brand" value={form.brand} onChange={(e) => set("brand", e.target.value)} />
+          <FormSelect label="Category" value={form.category_id} onChange={(e) => set("category_id", e.target.value)}>
+            <option value="">— none —</option>
+            {categories.map((c) => (
+              <option key={c.id} value={c.id}>{c.name}</option>
+            ))}
+          </FormSelect>
+          <FormField label="Energy rating" value={form.energy_rating} onChange={(e) => set("energy_rating", e.target.value)} placeholder="A+" />
+          <FormField label="Price (PKR) *" type="number" value={form.price_pkr} onChange={(e) => set("price_pkr", e.target.value as any)} />
+          <FormField label="Discounted price (PKR)" type="number" value={form.discount_price_pkr} onChange={(e) => set("discount_price_pkr", e.target.value as any)} />
+          <FormField label="Stock" type="number" value={form.stock} onChange={(e) => set("stock", e.target.value as any)} />
+          <FormField label="Low-stock threshold" type="number" value={form.low_stock_threshold} onChange={(e) => set("low_stock_threshold", e.target.value as any)} />
+          <FormField label="Capacity (L)" type="number" value={form.capacity_liters} onChange={(e) => set("capacity_liters", e.target.value as any)} />
+          <FormField label="Warranty (months)" type="number" value={form.warranty_months} onChange={(e) => set("warranty_months", e.target.value as any)} />
         </div>
 
         {/* Shipping zones */}
@@ -231,13 +207,13 @@ export function ProductEditor({ initial, categories, onClose, onSaved }: Props) 
                 <div className="text-[11px] text-muted-foreground mb-2">{hint}</div>
                 <div className="relative">
                   <span className="absolute left-3 top-2 text-xs text-muted-foreground">Rs</span>
-                  <input
+                  <FormField
                     type="number"
                     min={0}
                     value={zones[key]}
                     onChange={(e) => setZones((z) => ({ ...z, [key]: e.target.value }))}
                     placeholder="e.g. 0 or 1200"
-                    className={inputCls + " pl-8"}
+                    className="pl-8"
                   />
                 </div>
               </div>
@@ -245,15 +221,23 @@ export function ProductEditor({ initial, categories, onClose, onSaved }: Props) 
           </div>
         </div>
 
-        <Field label="Short description" className="mt-4">
-          <input value={form.short_description} onChange={(e) => set("short_description", e.target.value)} className={inputCls} />
-        </Field>
-        <Field label="Full description" className="mt-4">
-          <textarea value={form.description} onChange={(e) => set("description", e.target.value)} rows={4} className={inputCls} />
-        </Field>
+        <FormField
+          label="Short description"
+          className="mt-4"
+          value={form.short_description}
+          onChange={(e) => set("short_description", e.target.value)}
+        />
+        <FormTextarea
+          label="Full description"
+          className="mt-4"
+          value={form.description}
+          onChange={(e) => set("description", e.target.value)}
+          rows={4}
+        />
 
         {/* Image upload */}
-        <Field label="Cover image" className="mt-4">
+        <div className="mt-4 block">
+          <div className="text-xs font-medium text-muted-foreground mb-1.5">Cover image</div>
           <div className="flex items-center gap-4">
             {form.cover_image_url ? (
               <Image src={form.cover_image_url} alt="" width={80} height={80} className="h-20 w-20 rounded object-cover bg-steel/30" />
@@ -269,7 +253,7 @@ export function ProductEditor({ initial, categories, onClose, onSaved }: Props) 
               <button onClick={() => set("cover_image_url", "")} className="text-xs text-muted-foreground hover:text-destructive">Remove</button>
             )}
           </div>
-        </Field>
+        </div>
 
         {/* Specifications */}
         <div className="mt-6">
@@ -277,17 +261,17 @@ export function ProductEditor({ initial, categories, onClose, onSaved }: Props) 
           <div className="space-y-2">
             {specs.map((s, i) => (
               <div key={i} className="flex gap-2">
-                <input
+                <FormField
                   placeholder="Key (e.g. material)"
                   value={s.k}
                   onChange={(e) => setSpecs((arr) => arr.map((x, j) => j === i ? { ...x, k: e.target.value } : x))}
-                  className={inputCls + " flex-1"}
+                  className="flex-1"
                 />
-                <input
+                <FormField
                   placeholder="Value"
                   value={s.v}
                   onChange={(e) => setSpecs((arr) => arr.map((x, j) => j === i ? { ...x, v: e.target.value } : x))}
-                  className={inputCls + " flex-1"}
+                  className="flex-1"
                 />
                 <button onClick={() => setSpecs((arr) => arr.filter((_, j) => j !== i))} className="text-muted-foreground hover:text-destructive">
                   <X className="h-4 w-4" />
@@ -325,14 +309,5 @@ export function ProductEditor({ initial, categories, onClose, onSaved }: Props) 
         </div>
       </div>
     </div>
-  );
-}
-
-export function Field({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
-  return (
-    <label className={`block ${className}`}>
-      <div className="text-xs font-medium text-muted-foreground mb-1.5">{label}</div>
-      {children}
-    </label>
   );
 }
