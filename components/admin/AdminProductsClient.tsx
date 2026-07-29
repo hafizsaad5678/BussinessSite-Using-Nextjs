@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { formatPKR } from "@/lib/format";
 import { catImg } from "@/lib/cat-images";
 import { Search, Plus, Pencil, Trash2 } from "lucide-react";
@@ -122,9 +123,11 @@ export function AdminProductsClient({
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         {imgUrl ? (
-                          <img
+                          <Image
                             src={imgUrl}
                             alt=""
+                            width={40}
+                            height={40}
                             className="h-10 w-10 rounded object-cover bg-steel/30 shrink-0"
                           />
                         ) : (

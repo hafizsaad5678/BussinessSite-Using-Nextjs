@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getCategoriesWithCount } from "@/lib/data/categories";
 import { catImg } from "@/lib/cat-images";
 import type { Metadata } from "next";
@@ -32,14 +33,13 @@ export default async function CategoriesPage() {
             href={`/categories/${c.slug}`}
             className="surface-card overflow-hidden grid md:grid-cols-[40%_1fr] group hover:shadow-[var(--shadow-elevated)] transition"
           >
-            <div className="aspect-square md:aspect-auto bg-steel/40 overflow-hidden">
-              <img
+            <div className="aspect-square md:aspect-auto bg-steel/40 overflow-hidden relative">
+              <Image
                 src={catImg[c.slug]}
                 alt={c.name}
-                loading="lazy"
-                width={800}
-                height={800}
-                className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                fill
+                sizes="(min-width: 768px) 40vw, 100vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>
             <div className="p-6 space-y-4 flex flex-col">

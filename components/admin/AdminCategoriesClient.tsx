@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Plus, Pencil, ExternalLink, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/site/ConfirmDialog";
@@ -256,7 +257,7 @@ function CategoryEditor({
           <Field label="Category Image">
             {form.image_url ? (
               <div className="relative aspect-video bg-steel/30 rounded-md overflow-hidden flex items-center justify-center border border-border">
-                <img src={form.image_url} alt="Cover" className="max-h-full object-contain" />
+                <Image src={form.image_url} alt="Cover" fill className="object-contain" />
                 <button
                   onClick={() => set("image_url", "")}
                   className="absolute top-2 right-2 bg-black/60 text-white p-1 rounded hover:bg-black"

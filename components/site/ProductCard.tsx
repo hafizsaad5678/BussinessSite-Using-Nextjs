@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { formatPKR } from "@/lib/format";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -61,13 +62,12 @@ export function ProductCard({
       <Link href={`/product/${p.slug}`} className="flex-1 flex flex-col focus:outline-none">
         <div className="relative aspect-square bg-steel/40 overflow-hidden shrink-0">
           {img ? (
-            <img
+            <Image
               src={img}
               alt={p.name}
-              loading="lazy"
-              width={600}
-              height={600}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              fill
+              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
             <div className="grid h-full w-full place-items-center text-muted-foreground text-xs">

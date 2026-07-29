@@ -4,6 +4,7 @@
  * ProductEditor — create / edit product modal for the admin products page.
  */
 import { useState } from "react";
+import Image from "next/image";
 import { Upload, X, Truck } from "lucide-react";
 import { toast } from "sonner";
 import { inputCls } from "@/lib/styles";
@@ -255,7 +256,7 @@ export function ProductEditor({ initial, categories, onClose, onSaved }: Props) 
         <Field label="Cover image" className="mt-4">
           <div className="flex items-center gap-4">
             {form.cover_image_url ? (
-              <img src={form.cover_image_url} alt="" className="h-20 w-20 rounded object-cover bg-steel/30" />
+              <Image src={form.cover_image_url} alt="" width={80} height={80} className="h-20 w-20 rounded object-cover bg-steel/30" />
             ) : (
               <div className="h-20 w-20 rounded bg-steel/30 grid place-items-center text-muted-foreground text-xs">No image</div>
             )}

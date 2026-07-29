@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Search, X, ArrowRight, Loader2 } from "lucide-react";
 import { formatPKR } from "@/lib/format";
 import { searchProducts, type SearchHit } from "@/lib/data/search";
@@ -108,9 +109,11 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
  >
  <div className="h-11 w-11 rounded-md bg-steel/40 overflow-hidden shrink-0">
  {p.cover_image_url ? (
- <img
+ <Image
  src={p.cover_image_url}
  alt={p.name}
+ width={44}
+ height={44}
  className="h-full w-full object-cover"
  />
  ) : (

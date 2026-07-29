@@ -2,6 +2,7 @@
 
 import { useState, useTransition, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Trash2, ShoppingBag, ArrowRight, Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -145,9 +146,11 @@ export function CartClient({ initialItems, signedIn }: Props) {
                     className="h-24 w-24 rounded-md overflow-hidden bg-steel/40 shrink-0"
                   >
                     {img && (
-                      <img
+                      <Image
                         src={img}
-                        alt={item.product?.name}
+                        alt={item.product?.name ?? ""}
+                        width={96}
+                        height={96}
                         className="h-full w-full object-cover"
                       />
                     )}

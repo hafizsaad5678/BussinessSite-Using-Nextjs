@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState, useCallback } from "react";
 import { ArrowRight, ShieldCheck, Truck, Wrench, Star, MessageCircle, Zap, ThumbsUp, ChevronLeft, ChevronRight } from "lucide-react";
 import { ProductCard, type ProductCardData } from "@/components/site/ProductCard";
@@ -135,11 +136,12 @@ export function HomeContent({ featured, categories, reviews }: any) {
           </div>
           <div className="relative">
             <div className="absolute -inset-8 thermal-gradient blur-3xl opacity-20 rounded-full" />
-            <img
+            <Image
               src={hero}
               alt="Premium Asif Brothers geyser"
               width={1600}
               height={1280}
+              priority
               className="relative rounded-2xl shadow-[var(--shadow-elevated)] object-cover aspect-[4/3]"
             />
           </div>
@@ -170,13 +172,12 @@ export function HomeContent({ featured, categories, reviews }: any) {
               className="surface-card overflow-hidden group hover:shadow-[var(--shadow-elevated)] transition-all hover:-translate-y-1"
             >
               <div className="aspect-[4/3] bg-steel/40 overflow-hidden relative">
-                <img
+                <Image
                   src={catImg[c.slug]}
                   alt={c.name}
-                  loading="lazy"
-                  width={800}
-                  height={600}
-                  className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                  fill
+                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>

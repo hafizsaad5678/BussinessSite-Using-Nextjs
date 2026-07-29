@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { getCompareList, removeFromCompare, clearCompare, type CompareItem } from "@/lib/compare";
@@ -83,12 +84,14 @@ export function CompareClient() {
                           <X className="h-3 w-3" />
                         </button>
                         <Link href={`/product/${item.slug}`}>
-                          <div className="aspect-square bg-steel/30 rounded-md overflow-hidden mb-3">
+                          <div className="aspect-square bg-steel/30 rounded-md overflow-hidden mb-3 relative">
                             {item.cover_image_url ? (
-                              <img
+                              <Image
                                 src={item.cover_image_url}
                                 alt={item.name}
-                                className="h-full w-full object-cover"
+                                fill
+                                sizes="(min-width: 768px) 25vw, 50vw"
+                                className="object-cover"
                               />
                             ) : (
                               <div className="h-full w-full grid place-items-center text-[10px] text-muted-foreground">

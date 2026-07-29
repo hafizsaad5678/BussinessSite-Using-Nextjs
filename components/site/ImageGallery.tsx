@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { X, ZoomIn, ChevronLeft, ChevronRight } from "lucide-react";
 
 type ImageGalleryProps = {
@@ -42,12 +43,13 @@ export function ImageGallery({ images, productName }: ImageGalleryProps) {
           onClick={() => setZoomed((v) => !v)}
         >
           {current.url ? (
-            <img
+            <Image
               src={current.url}
               alt={current.alt ?? productName}
-              width={800}
-              height={800}
-              className={`h-full w-full object-cover transition-transform duration-200 ${zoomed ? "scale-[1.8]" : "scale-100"}`}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              priority
+              className={`object-cover transition-transform duration-200 ${zoomed ? "scale-[1.8]" : "scale-100"}`}
               style={zoomed ? { transformOrigin: `${zoomPos.x}% ${zoomPos.y}%` } : undefined}
               draggable={false}
             />
@@ -99,9 +101,11 @@ export function ImageGallery({ images, productName }: ImageGalleryProps) {
               aria-label={`View image ${i + 1}`}
             >
               {img.url ? (
-                <img
+                <Image
                   src={img.url}
                   alt={img.alt ?? `${productName} ${i + 1}`}
+                  width={64}
+                  height={64}
                   className="h-full w-full object-cover"
                 />
               ) : (
@@ -143,10 +147,12 @@ export function ImageGallery({ images, productName }: ImageGalleryProps) {
               </button>
             </>
           )}
-          <img
+          <Image
             src={current.url}
             alt={current.alt ?? productName}
-            className="max-h-[85vh] max-w-full rounded-xl shadow-2xl object-contain"
+            width={1200}
+            height={1200}
+            className="max-h-[85vh] w-auto max-w-full rounded-xl shadow-2xl object-contain"
             onClick={(e) => e.stopPropagation()}
           />
         </div>
