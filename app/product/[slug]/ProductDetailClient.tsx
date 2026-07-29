@@ -11,6 +11,7 @@ import { ProductCard, type ProductCardData } from "@/components/site/ProductCard
 import { addToCart, addToWishlist } from "@/lib/data/cart-actions";
 import { addToCompare } from "@/lib/compare";
 import { notifyCartChange } from "@/hooks/use-cart-count";
+import { PrimaryButton } from "@/components/ui/primary-button";
 
 export function ProductDetailClient({ p, related, signedIn, recentlyViewed }: any) {
   const [qty, setQty] = useState(1);
@@ -187,14 +188,10 @@ export function ProductDetailClient({ p, related, signedIn, recentlyViewed }: an
                 +
               </button>
             </div>
-            <button
-              disabled={adding || p.stock <= 0}
-              onClick={handleAddToCart}
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-3 text-sm font-medium disabled:opacity-50"
-            >
+            <PrimaryButton disabled={adding || p.stock <= 0} onClick={handleAddToCart} className="flex-1">
               <ShoppingCart className="h-4 w-4" />
               {p.stock <= 0 ? "Out of stock" : adding ? "Adding..." : "Add to cart"}
-            </button>
+            </PrimaryButton>
             <button
               onClick={handleAddToWishlist}
               className="grid h-11 w-11 place-items-center rounded-md border border-input text-muted-foreground hover:text-copper hover:border-copper"

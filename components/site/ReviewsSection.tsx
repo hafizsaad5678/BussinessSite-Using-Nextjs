@@ -9,6 +9,7 @@ import { Star } from "lucide-react";
 import { toast } from "sonner";
 import { submitReview } from "@/lib/data/reviews-actions";
 import { FormField, FormTextarea } from "@/components/ui/form-field";
+import { PrimaryButton } from "@/components/ui/primary-button";
 
 type Review = {
   rating: number;
@@ -112,13 +113,9 @@ export function ReviewsSection({ productId, productSlug, reviews, signedIn }: Pr
           rows={3}
           className="mb-3"
         />
-        <button
-          onClick={submit}
-          disabled={isPending}
-          className="rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-4 py-2 text-sm font-medium disabled:opacity-50"
-        >
+        <PrimaryButton onClick={submit} disabled={isPending} className="px-4 py-2">
           {isPending ? "Submitting…" : "Submit review"}
-        </button>
+        </PrimaryButton>
       </div>
     </div>
   );

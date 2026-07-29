@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { PrimaryButton } from "@/components/ui/primary-button";
 import { formatPKR } from "@/lib/format";
 import { catImg } from "@/lib/cat-images";
 import { Search, Plus, Pencil, Trash2 } from "lucide-react";
@@ -92,12 +93,9 @@ export function AdminProductsClient({
               </option>
             ))}
           </select>
-          <button
-            onClick={() => setShowNew(true)}
-            className="inline-flex items-center gap-1.5 rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-4 py-2 text-sm font-medium "
-          >
+          <PrimaryButton onClick={() => setShowNew(true)} className="px-4 py-2">
             <Plus className="h-4 w-4" /> New product
-          </button>
+          </PrimaryButton>
         </div>
       </div>
 

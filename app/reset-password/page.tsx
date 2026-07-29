@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { resetPasswordWithToken } from "@/lib/auth/actions";
 import { FormField } from "@/components/ui/form-field";
+import { PrimaryButton } from "@/components/ui/primary-button";
 
 function ResetPasswordForm() {
   const router = useRouter();
@@ -63,12 +64,9 @@ function ResetPasswordForm() {
           required
           aria-required="true"
         />
-        <button
-          disabled={loading}
-          className="w-full rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-3 text-sm font-medium disabled:opacity-60"
-        >
+        <PrimaryButton disabled={loading} className="w-full">
           {loading ? "..." : "Update password"}
-        </button>
+        </PrimaryButton>
       </form>
     </section>
   );

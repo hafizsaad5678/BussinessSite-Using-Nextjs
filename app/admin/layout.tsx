@@ -4,6 +4,8 @@ import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { Toaster } from "sonner";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { primaryButtonCls } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 
 export const metadata = {
   title: "Admin Dashboard Asif Brothers",
@@ -30,7 +32,7 @@ export default async function AdminLayout({
           </p>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-4 py-2 text-sm "
+            className={cn(primaryButtonCls, "px-4 py-2")}
           >
             <ArrowLeft className="h-4 w-4" /> Back to site
           </Link>

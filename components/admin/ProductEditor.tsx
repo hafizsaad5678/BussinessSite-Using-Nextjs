@@ -8,6 +8,7 @@ import Image from "next/image";
 import { Upload, X, Truck } from "lucide-react";
 import { toast } from "sonner";
 import { FormField, FormSelect, FormTextarea } from "@/components/ui/form-field";
+import { PrimaryButton } from "@/components/ui/primary-button";
 import type { ShippingZones } from "@/lib/shipping";
 import { saveProduct } from "@/lib/data/admin-actions";
 import { optimizeImage } from "@/lib/compress-image";
@@ -299,13 +300,9 @@ export function ProductEditor({ initial, categories, onClose, onSaved }: Props) 
         {/* Actions */}
         <div className="mt-8 flex justify-end gap-3">
           <button onClick={onClose} className="rounded-md border border-input px-4 py-2 text-sm">Cancel</button>
-          <button
-            onClick={save}
-            disabled={saving}
-            className="rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-2 text-sm font-medium disabled:opacity-50"
-          >
+          <PrimaryButton onClick={save} disabled={saving} className="px-5 py-2">
             {saving ? "Saving…" : isEdit ? "Save changes" : "Create product"}
-          </button>
+          </PrimaryButton>
         </div>
       </div>
     </div>

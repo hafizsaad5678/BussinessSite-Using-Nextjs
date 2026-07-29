@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { getCompareList, removeFromCompare, clearCompare, type CompareItem } from "@/lib/compare";
 import { formatPKR } from "@/lib/format";
+import { primaryButtonCls } from "@/lib/styles";
 import { X, ShoppingCart, GitCompareArrows } from "lucide-react";
 
 const ROWS: { label: string; key: keyof CompareItem; fmt?: (v: any) => string }[] = [
@@ -62,7 +63,7 @@ export function CompareClient() {
             <p className="text-muted-foreground">No products added for comparison yet.</p>
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-2.5 text-sm font-medium "
+              className={primaryButtonCls}
             >
               Browse products
             </Link>

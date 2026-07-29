@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { updateSiteSettingsAction } from "@/app/admin/settings/actions";
 import { FormField, FormTextarea } from "@/components/ui/form-field";
+import { PrimaryButton } from "@/components/ui/primary-button";
 import { SettingsPaymentFields } from "@/components/admin/SettingsPaymentFields";
 import { SettingsShippingReference } from "@/components/admin/SettingsShippingReference";
 
@@ -166,13 +167,9 @@ export function AdminSettingsClient({ initialSettings }: { initialSettings: Sett
         <SettingsPaymentFields form={form} onChange={setForm} />
 
         <div className="pt-4 border-t border-border flex justify-end">
-          <button
-            disabled={loading}
-            type="submit"
-            className="rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-2.5 text-sm font-medium transition"
-          >
+          <PrimaryButton disabled={loading} type="submit" className="px-5 py-2.5">
             {loading ? "Saving..." : "Save settings"}
-          </button>
+          </PrimaryButton>
         </div>
       </form>
 

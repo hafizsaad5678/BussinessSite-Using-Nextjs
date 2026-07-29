@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { updateProfileAction } from "@/lib/data/profile-actions";
 import { FormField } from "@/components/ui/form-field";
+import { PrimaryButton } from "@/components/ui/primary-button";
 
 type Props = {
   email: string;
@@ -85,13 +86,9 @@ export function ProfileClient({ email, initialFullName, initialPhone }: Props) {
           className="bg-secondary/50 text-muted-foreground"
         />
         
-        <button
-          type="submit"
-          disabled={isPending}
-          className="rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-2.5 text-sm font-medium disabled:opacity-60"
-        >
+        <PrimaryButton type="submit" disabled={isPending} className="px-5 py-2.5">
           {isPending ? "Saving…" : "Save changes"}
-        </button>
+        </PrimaryButton>
       </form>
     </div>
   );

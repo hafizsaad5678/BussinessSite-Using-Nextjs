@@ -6,6 +6,7 @@ import {
   CheckCircle2, Package, Truck, Smartphone, Building2, X, MessageCircle,
 } from "lucide-react";
 import { formatPKR } from "@/lib/format";
+import { primaryButtonCls } from "@/lib/styles";
 
 const BRAND = {
   company_name: "Asif Brothers",
@@ -183,7 +184,7 @@ export function OrderConfirmationClient({ order, items }: { order: Order; items:
       <div className="flex flex-wrap gap-3 justify-center">
         <Link
           href="/account/orders"
-          className="rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-3 text-sm font-medium"
+          className={primaryButtonCls}
         >
           View my orders
         </Link>

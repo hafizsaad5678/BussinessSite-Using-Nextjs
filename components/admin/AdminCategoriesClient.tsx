@@ -7,6 +7,7 @@ import { Plus, Pencil, ExternalLink, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/site/ConfirmDialog";
 import { FormField, FormTextarea } from "@/components/ui/form-field";
+import { PrimaryButton } from "@/components/ui/primary-button";
 import { toggleCategoryActive, deleteCategoryAction, saveCategoryAction } from "@/app/admin/categories/actions";
 import { useRouter } from "next/navigation";
 import { optimizeImage } from "@/lib/compress-image";
@@ -46,12 +47,9 @@ export function AdminCategoriesClient({ cats }: { cats: any[] }) {
           </div>
           <h1 className="text-display text-4xl">Categories</h1>
         </div>
-        <button
-          onClick={() => setShowNew(true)}
-          className="inline-flex items-center gap-1.5 rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-4 py-2 text-sm font-medium "
-        >
+        <PrimaryButton onClick={() => setShowNew(true)} className="px-4 py-2">
           <Plus className="h-4 w-4" /> New category
-        </button>
+        </PrimaryButton>
       </div>
 
       <div className="grid md:grid-cols-2 gap-5">
@@ -304,13 +302,9 @@ function CategoryEditor({
           >
             Cancel
           </button>
-          <button
-            onClick={handleSave}
-            disabled={saving}
-            className="rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-2 text-sm font-medium disabled:opacity-50"
-          >
+          <PrimaryButton onClick={handleSave} disabled={saving} className="px-5 py-2">
             {saving ? "Saving…" : isEdit ? "Save changes" : "Create category"}
-          </button>
+          </PrimaryButton>
         </div>
       </div>
     </div>

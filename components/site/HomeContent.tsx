@@ -7,6 +7,7 @@ import { ArrowRight, ShieldCheck, Truck, Wrench, Star, MessageCircle, Zap, Thumb
 import { ProductCard, type ProductCardData } from "@/components/site/ProductCard";
 import useEmblaCarousel from "embla-carousel-react";
 import { catImg } from "@/lib/cat-images";
+import { primaryButtonCls } from "@/lib/styles";
 
 const hero = process.env.NEXT_PUBLIC_IMG_HERO || "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=1200&q=80";
 
@@ -111,7 +112,7 @@ export function HomeContent({ featured, categories, reviews }: any) {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-3 text-sm font-medium transition"
+                className={primaryButtonCls}
               >
                 Browse the shop <ArrowRight className="h-4 w-4" />
               </Link>

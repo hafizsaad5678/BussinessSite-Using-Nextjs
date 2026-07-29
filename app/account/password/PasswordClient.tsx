@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { changePasswordAction } from "@/lib/data/profile-actions";
 import { FormField } from "@/components/ui/form-field";
+import { PrimaryButton } from "@/components/ui/primary-button";
 
 export function PasswordClient() {
   const [isPending, startTransition] = useTransition();
@@ -71,13 +72,9 @@ export function PasswordClient() {
             onChange={(e) => setConfirmPass(e.target.value)}
           />
 
-          <button
-            type="submit"
-            disabled={isPending}
-            className="w-full rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-2.5 text-sm font-medium disabled:opacity-60 mt-2"
-          >
+          <PrimaryButton type="submit" disabled={isPending} className="w-full px-5 py-2.5 mt-2">
             {isPending ? "Updating..." : "Update password"}
-          </button>
+          </PrimaryButton>
         </form>
       </div>
     </div>

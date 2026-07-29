@@ -7,6 +7,7 @@ import { Star } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { submitReviewAction } from "@/app/write-review/actions";
 import { FormField, FormSelect, FormTextarea } from "@/components/ui/form-field";
+import { PrimaryButton } from "@/components/ui/primary-button";
 
 export function WriteReviewClient({
   products,
@@ -124,13 +125,9 @@ export function WriteReviewClient({
             onChange={(e) => setForm({ ...form, comment: e.target.value })}
           />
 
-          <button
-            disabled={loading}
-            type="submit"
-            className="w-full rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-3 text-sm font-medium transition"
-          >
+          <PrimaryButton disabled={loading} type="submit" className="w-full">
             {loading ? "Submitting..." : "Submit Review"}
-          </button>
+          </PrimaryButton>
           <p className="text-center text-[10px] text-muted-foreground mt-4">
             By submitting, you agree to allow us to display this review on our website.
           </p>

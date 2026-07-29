@@ -9,6 +9,7 @@ import { Reply, Send, MailOpen, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { markMessageRead, saveReply } from "@/app/admin/messages/actions";
 import { FormTextarea } from "@/components/ui/form-field";
+import { PrimaryButton } from "@/components/ui/primary-button";
 
 type ReplyEntry = { text: string; date: string };
 
@@ -158,14 +159,10 @@ export function MessageThread({ message: m, onUpdated }: Props) {
             >
               Cancel
             </button>
-            <button
-              onClick={handleSendReply}
-              disabled={isPending || !replyText.trim()}
-              className="inline-flex items-center gap-1.5 rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-4 py-2 text-sm font-medium disabled:opacity-50"
-            >
+            <PrimaryButton onClick={handleSendReply} disabled={isPending || !replyText.trim()} className="px-4 py-2">
               <Send className="h-3.5 w-3.5" />
               {isPending ? "Saving…" : "Send reply"}
-            </button>
+            </PrimaryButton>
           </div>
         </div>
       )}

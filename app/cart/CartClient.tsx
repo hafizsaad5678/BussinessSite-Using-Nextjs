@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { Trash2, ShoppingBag, ArrowRight, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { formatPKR } from "@/lib/format";
+import { primaryButtonCls } from "@/lib/styles";
 import { calcShipping } from "@/lib/shipping";
 import { updateCartQuantity, removeFromCart, validateCoupon } from "@/lib/data/cart-actions";
 import { OrderSummaryPanel } from "@/components/site/OrderSummaryPanel";
@@ -108,7 +109,7 @@ export function CartClient({ initialItems, signedIn }: Props) {
         <h1 className="text-display text-3xl mb-3">Sign in to view your cart</h1>
         <Link
           href="/auth?redirect=/cart"
-          className="inline-flex items-center gap-2 rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-3 text-sm font-medium"
+          className={primaryButtonCls}
         >
           Sign in <ArrowRight className="h-4 w-4" />
         </Link>
@@ -126,7 +127,7 @@ export function CartClient({ initialItems, signedIn }: Props) {
           <p className="text-muted-foreground mb-5">Your cart is empty.</p>
           <Link
             href="/shop"
-            className="inline-flex items-center gap-2 rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-3 text-sm font-medium"
+            className={primaryButtonCls}
           >
             Browse shop <ArrowRight className="h-4 w-4" />
           </Link>

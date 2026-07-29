@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { ArrowRight } from "lucide-react";
 import { signIn, signUp, forgotPassword, getSessionClient } from "@/lib/auth/actions";
 import { FormField } from "@/components/ui/form-field";
+import { PrimaryButton } from "@/components/ui/primary-button";
 
 function AuthForm() {
   const searchParams = useSearchParams();
@@ -126,10 +127,7 @@ function AuthForm() {
               )}
             </div>
           )}
-          <button
-            disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-3 text-sm font-medium disabled:opacity-60"
-          >
+          <PrimaryButton disabled={loading} className="w-full">
             {loading
               ? "..."
               : mode === "signin"
@@ -138,7 +136,7 @@ function AuthForm() {
               ? "Create account"
               : "Send reset link"}
             {!loading && <ArrowRight className="h-4 w-4" />}
-          </button>
+          </PrimaryButton>
         </form>
 
         <p className="mt-6 text-xs text-center text-muted-foreground">

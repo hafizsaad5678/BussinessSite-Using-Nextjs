@@ -7,6 +7,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { submitContactMessage } from "@/app/contact/actions";
 import { useSiteSettings as useSettings } from "@/hooks/use-settings";
 import { FormField, FormTextarea } from "@/components/ui/form-field";
+import { PrimaryButton } from "@/components/ui/primary-button";
 
 export function ContactClient() {
   const [loading, setLoading] = useState(false);
@@ -57,12 +58,9 @@ export function ContactClient() {
               <Field label="Subject" name="subject" />
             </div>
             <FormTextarea label="Message" htmlFor="message" name="message" rows={6} required />
-            <button
-              disabled={loading}
-              className="inline-flex items-center gap-2 rounded-md bg-secondary hover:bg-copper text-foreground hover:text-copper-foreground transition-colors px-5 py-3 text-sm font-medium disabled:opacity-60"
-            >
+            <PrimaryButton disabled={loading}>
               <MessageSquare className="h-4 w-4" /> {loading ? "Sending..." : "Send message"}
-            </button>
+            </PrimaryButton>
           </form>
 
           <aside className="space-y-4">
