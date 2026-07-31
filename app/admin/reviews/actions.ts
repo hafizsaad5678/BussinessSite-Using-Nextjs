@@ -4,7 +4,7 @@ import { toggleReviewApproval, deleteReview } from "@/lib/data/reviews";
 import { requireAdminAction } from "@/lib/auth/session";
 import { revalidatePath } from "next/cache";
 
-export async function toggleReviewApprovalAction(id: string, current: boolean) {
+export async function toggleReviewApprovalAction(id: string, current: boolean): Promise<{ error?: string; success?: boolean }> {
   const authError = await requireAdminAction();
   if (authError) return authError;
 
@@ -18,7 +18,7 @@ export async function toggleReviewApprovalAction(id: string, current: boolean) {
   }
 }
 
-export async function deleteReviewAction(id: string) {
+export async function deleteReviewAction(id: string): Promise<{ error?: string; success?: boolean }> {
   const authError = await requireAdminAction();
   if (authError) return authError;
 

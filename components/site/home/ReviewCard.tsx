@@ -32,7 +32,7 @@ export function ReviewCard({ review }: { review: Review }) {
         </div>
 
         <blockquote className="flex-1 text-slate-700 text-base sm:text-[1.05rem] leading-relaxed font-light mb-7 line-clamp-4">
-          "{review.body}"
+          &ldquo;{review.body}&rdquo;
         </blockquote>
 
         <div className="w-full h-px bg-slate-200 mb-6 group-hover:bg-copper/30 transition-colors duration-500" />

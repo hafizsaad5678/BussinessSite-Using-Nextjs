@@ -4,7 +4,7 @@ import { updateOrderStatus, updateOrderTracking } from "@/lib/data/orders";
 import { requireAdminAction } from "@/lib/auth/session";
 import { revalidatePath } from "next/cache";
 
-export async function updateOrderStatusAction(orderId: string, status: string) {
+export async function updateOrderStatusAction(orderId: string, status: string): Promise<{ error?: string; success?: boolean }> {
   const authError = await requireAdminAction();
   if (authError) return authError;
 
@@ -18,7 +18,11 @@ export async function updateOrderStatusAction(orderId: string, status: string) {
   }
 }
 
-export async function updateOrderTrackingAction(orderId: string, courier: string | null, tracking: string | null) {
+export async function updateOrderTrackingAction(
+  orderId: string,
+  courier: string | null,
+  tracking: string | null,
+): Promise<{ error?: string; success?: boolean }> {
   const authError = await requireAdminAction();
   if (authError) return authError;
 

@@ -304,6 +304,17 @@ export const passwordResetTokens = pgTable("password_reset_tokens", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+// ─── Rate Limiting ────────────────────────────────────────────────────────────
+// Fixed-window rate limiter backed by Postgres so it works correctly across
+// multiple serverless instances (an in-memory counter would reset per
+// instance and under-count real traffic).
+
+export const rateLimitEntries = pgTable("rate_limit_entries", {
+  key: text("key").primaryKey(),
+  count: integer("count").notNull().default(1),
+  resetAt: timestamp("reset_at", { withTimezone: true }).notNull(),
+});
+
 // ─── Site Settings (singleton row id=1) ──────────────────────────────────────
 
 export const siteSettings = pgTable("site_settings", {

@@ -6,7 +6,11 @@ import { eq } from "drizzle-orm";
 import { requireAdminAction } from "@/lib/auth/session";
 import { revalidatePath } from "next/cache";
 
-export async function toggleProductField(id: string, field: "isActive" | "isFeatured", value: boolean) {
+export async function toggleProductField(
+  id: string,
+  field: "isActive" | "isFeatured",
+  value: boolean,
+): Promise<{ error?: string; success?: boolean }> {
   const authError = await requireAdminAction();
   if (authError) return authError;
 
@@ -20,7 +24,7 @@ export async function toggleProductField(id: string, field: "isActive" | "isFeat
   }
 }
 
-export async function updateProductStock(id: string, stock: number) {
+export async function updateProductStock(id: string, stock: number): Promise<{ error?: string; success?: boolean }> {
   const authError = await requireAdminAction();
   if (authError) return authError;
 
@@ -34,7 +38,7 @@ export async function updateProductStock(id: string, stock: number) {
   }
 }
 
-export async function deleteProductAction(id: string) {
+export async function deleteProductAction(id: string): Promise<{ error?: string; success?: boolean }> {
   const authError = await requireAdminAction();
   if (authError) return authError;
 

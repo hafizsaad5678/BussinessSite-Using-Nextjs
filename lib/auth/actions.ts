@@ -6,6 +6,7 @@ import { eq, and, isNull, gt } from "drizzle-orm";
 import { hashPassword, verifyPassword } from "./password";
 import { getSession, getUser, type SessionUser } from "./session";
 import { createPasswordResetToken, hashResetToken } from "./reset-token";
+import { rateLimitAction } from "@/lib/rate-limit";
 import { redirect } from "next/navigation";
 
 // ─── Sign Up ──────────────────────────────────────────────────────────────────
@@ -15,6 +16,9 @@ export async function signUp(
   password: string,
   fullName: string,
 ): Promise<{ error?: string }> {
+  const limited = await rateLimitAction("sign-up", { limit: 10, windowMs: 60_000 });
+  if (limited) return limited;
+
   if (password.length < 8) {
     return { error: "Password must be at least 8 characters" };
   }
@@ -72,6 +76,9 @@ export async function signIn(
   email: string,
   password: string,
 ): Promise<{ error?: string }> {
+  const limited = await rateLimitAction("sign-in", { limit: 10, windowMs: 60_000 });
+  if (limited) return limited;
+
   const user = await db.query.users.findFirst({
     where: eq(users.email, email.toLowerCase().trim()),
     with: { roles: true },
@@ -129,6 +136,9 @@ export async function updatePassword(
  * outside of local development.
  */
 export async function forgotPassword(email: string): Promise<{ error?: string }> {
+  const limited = await rateLimitAction("forgot-password", { limit: 5, windowMs: 60_000 });
+  if (limited) return limited;
+
   const user = await db.query.users.findFirst({
     where: eq(users.email, email.toLowerCase().trim()),
   });
@@ -156,6 +166,9 @@ export async function resetPasswordWithToken(
   token: string,
   newPassword: string,
 ): Promise<{ error?: string }> {
+  const limited = await rateLimitAction("reset-password", { limit: 10, windowMs: 60_000 });
+  if (limited) return limited;
+
   if (newPassword.length < 8) {
     return { error: "Password must be at least 8 characters" };
   }

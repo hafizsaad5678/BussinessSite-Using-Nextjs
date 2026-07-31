@@ -41,7 +41,7 @@ export function ContactClient() {
           <div className="text-xs uppercase tracking-wider text-copper font-semibold mb-2">
             Contact
           </div>
-          <h1 className="text-display text-4xl md:text-5xl mb-3">Let's talk hot water.</h1>
+          <h1 className="text-display text-4xl md:text-5xl mb-3">Let&apos;s talk hot water.</h1>
           <p className="text-muted-foreground">
             Sales, installation quotes, warranty service our team replies within one business day.
           </p>

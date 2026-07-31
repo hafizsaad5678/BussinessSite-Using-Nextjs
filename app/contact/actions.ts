@@ -1,6 +1,7 @@
 "use server";
 
 import { createContactMessage } from "@/lib/data/messages";
+import { rateLimitAction } from "@/lib/rate-limit";
 import { z } from "zod";
 
 const schema = z.object({
@@ -11,7 +12,10 @@ const schema = z.object({
   message: z.string().trim().min(10, "Tell us a bit more").max(2000),
 });
 
-export async function submitContactMessage(formData: FormData) {
+export async function submitContactMessage(formData: FormData): Promise<{ error?: string; success?: boolean }> {
+  const limited = await rateLimitAction("contact", { limit: 5, windowMs: 60_000 });
+  if (limited) return limited;
+
   const parsed = schema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
 

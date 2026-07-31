@@ -7,7 +7,10 @@ import { requireAdminAction } from "@/lib/auth/session";
 import { saveCategorySchema } from "@/lib/validation/admin";
 import { revalidatePath } from "next/cache";
 
-export async function toggleCategoryActive(id: string, isActive: boolean) {
+export async function toggleCategoryActive(
+  id: string,
+  isActive: boolean,
+): Promise<{ error?: string; success?: boolean }> {
   const authError = await requireAdminAction();
   if (authError) return authError;
 
@@ -21,7 +24,7 @@ export async function toggleCategoryActive(id: string, isActive: boolean) {
   }
 }
 
-export async function deleteCategoryAction(id: string) {
+export async function deleteCategoryAction(id: string): Promise<{ error?: string; success?: boolean }> {
   const authError = await requireAdminAction();
   if (authError) return authError;
 
@@ -45,7 +48,7 @@ type SaveCategoryInput = {
   imageUrl?: string | null;
 };
 
-export async function saveCategoryAction(input: SaveCategoryInput) {
+export async function saveCategoryAction(input: SaveCategoryInput): Promise<{ error?: string; success?: boolean }> {
   const authError = await requireAdminAction();
   if (authError) return authError;
 

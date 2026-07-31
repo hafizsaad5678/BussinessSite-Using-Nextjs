@@ -24,7 +24,7 @@ type UpdateSettingsInput = {
   mapUrl?: string | null;
 };
 
-export async function updateSiteSettingsAction(input: UpdateSettingsInput) {
+export async function updateSiteSettingsAction(input: UpdateSettingsInput): Promise<{ error?: string; success?: boolean }> {
   const authError = await requireAdminAction();
   if (authError) return authError;
 

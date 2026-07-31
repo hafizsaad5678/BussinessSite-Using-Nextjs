@@ -4,7 +4,7 @@ import { markMessageRead as _markMessageRead, saveReply as _saveReply } from "@/
 import { requireAdminAction } from "@/lib/auth/session";
 import { revalidatePath } from "next/cache";
 
-export async function markMessageRead(id: string, isRead: boolean) {
+export async function markMessageRead(id: string, isRead: boolean): Promise<{ error?: string; success?: boolean }> {
   const authError = await requireAdminAction();
   if (authError) return authError;
 
@@ -18,7 +18,7 @@ export async function markMessageRead(id: string, isRead: boolean) {
   }
 }
 
-export async function saveReply(id: string, reply: string) {
+export async function saveReply(id: string, reply: string): Promise<{ error?: string; success?: boolean }> {
   const authError = await requireAdminAction();
   if (authError) return authError;
 

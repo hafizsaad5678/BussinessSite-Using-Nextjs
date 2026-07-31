@@ -36,7 +36,7 @@ export function HomeConsultationCta() {
               <span className="text-copper">fits your home?</span>
             </h2>
             <p className="text-white/70 text-base leading-relaxed">
-              Tell us about your household size, gas connection, and usage — we'll recommend
+              Tell us about your household size, gas connection, and usage — we&apos;ll recommend
               the right model and quote installation.
             </p>
 
